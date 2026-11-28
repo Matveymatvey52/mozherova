@@ -7,6 +7,8 @@
 <meta name="description" content="Авторские литературные экскурсии по Петербургу. Филолог Галина Можерова: Невский, Фонтанка, фотосалон Карла Буллы, кондитерская Вольфа и Беранже. Мини-группы до пяти человек.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#3A1219">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" as="image" type="image/webp" href="assets/img/hero.webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 :root{
@@ -65,7 +67,7 @@ p{text-wrap:pretty}
 /* ——— первый экран ——— */
 .hero{position:relative;color:var(--on-wine);overflow:hidden;
   background:radial-gradient(900px 640px at 74% 40%,#6A2532 0%,rgba(106,37,50,0) 62%),radial-gradient(700px 500px at 6% 100%,rgba(201,164,98,.12),transparent 60%),linear-gradient(165deg,#43151E 0%,#30101A 55%,#260A0F 100%)}
-.hero::before{content:"";position:absolute;inset:0;background:url(assets/img/bg-nevsky.jpg) 30% 40%/cover no-repeat;opacity:.09;filter:grayscale(1) contrast(1.15);mix-blend-mode:luminosity;-webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.6) 45%,transparent 75%);mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.6) 45%,transparent 75%)}
+.hero::before{content:"";position:absolute;inset:0;background:url(assets/img/bg-nevsky.webp) 30% 40%/cover no-repeat;opacity:.09;filter:grayscale(1) contrast(1.15);mix-blend-mode:luminosity;-webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.6) 45%,transparent 75%);mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.6) 45%,transparent 75%)}
 .hero{height:100svh;min-height:640px;max-height:1060px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;height:100%;padding:clamp(76px,10.5vh,100px) 0 clamp(186px,29.5vh,250px)}
 .kicker{display:flex;align-items:center;gap:14px;font-size:15px;color:var(--gold-hi);margin-bottom:clamp(10px,2.2vh,24px)}
@@ -146,7 +148,7 @@ p{text-wrap:pretty}
 
 /* ——— экскурсии ——— */
 .tours{background:linear-gradient(180deg,rgba(226,208,180,.42) 0%,rgba(226,208,180,.3) 60%,transparent 100%)}
-.tours::before{content:"";position:absolute;inset:0;background:url(assets/img/map1840.jpg) center/cover no-repeat;opacity:.24;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 80%,transparent 100%)}
+.tours::before{content:"";position:absolute;inset:0;background:url(assets/img/map1840.webp) center/cover no-repeat;opacity:.24;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 16%,#000 80%,transparent 100%)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
 .card{position:relative;display:flex;flex-direction:column;background:#FFFDF9;border-radius:var(--r);box-shadow:0 1px 2px rgba(42,29,30,.05),0 30px 60px -36px rgba(58,18,25,.45);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
 .card::after{content:"";position:absolute;inset:10px;border:1px solid rgba(201,164,98,.4);border-radius:12px;pointer-events:none}
@@ -330,6 +332,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .verse img{position:absolute;right:0;top:-14px;width:66px;margin:0}
   .skyline{bottom:30px;height:62px}
   .curve{height:40px}
+  /* настоящий браузер (есть скрипты): экран тянется до низа окна, домики стоят по нижней границе;
+     в просмотрщике Telegram скриптов нет — там остаётся компактная высота */
+  .js .hero{min-height:100svh;display:flex;flex-direction:column}
+  .js .hero .wrap{flex:1 0 auto;grid-template-rows:auto auto minmax(20px,1fr) auto auto auto minmax(24px,1.25fr) auto;grid-template-areas:"k p" "h p" ". ." "s s" "l l" "c c" ". ." "v v"}
+  .js .hero .sub{margin-top:0}.js .hero .cta{margin-bottom:0}
   .sec{padding:60px 0}
   .h2{font-size:32px}.h2::before{margin-bottom:18px}
   .lede{font-size:15.5px;margin-bottom:28px}
@@ -438,7 +445,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       </div>
     </div>
     <div class="portrait">
-      <div class="arch"><img src="assets/img/hero.jpg" alt="Галина Николаевна Можерова в фотосалоне Карла Буллы" width="1100" height="1375" fetchpriority="high"></div>
+      <div class="arch"><img src="assets/img/hero.webp" alt="Галина Николаевна Можерова в фотосалоне Карла Буллы" width="1100" height="1375" fetchpriority="high"></div>
       <img class="sprig" src="assets/img/lilac.webp" alt="" width="820" height="1017">
     </div>
   </div>
@@ -451,7 +458,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="letter-grid">
       <figure class="snap rv">
-        <img src="assets/img/letter.jpg" alt="Галина Николаевна на веранде" loading="lazy" width="1000" height="1250">
+        <img src="assets/img/letter.webp" alt="Галина Николаевна на веранде" loading="lazy" width="1000" height="1250">
         <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
         <figcaption>Галина Николаевна</figcaption>
       </figure>
@@ -459,7 +466,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <h2 class="h2">О себе</h2>
         <article class="sheet-l">
           <div class="stamp" aria-hidden="true">
-            <div class="perf"><img src="assets/img/stamp.jpg" alt="" loading="lazy"></div>
+            <div class="perf"><img src="assets/img/stamp.webp" alt="" loading="lazy"></div>
             <svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="44" stroke="currentColor" stroke-width="1.6"/><circle cx="60" cy="60" r="31" stroke="currentColor" stroke-width="1"/><path id="pm" d="M60 22a38 38 0 1 1 0 76a38 38 0 1 1 0-76" fill="none"/><text font-family="Noto Serif Display, serif" font-size="10.5" letter-spacing="2" fill="currentColor"><textPath href="#pm">САНКТЪ-ПЕТЕРБУРГЪ · С ЛЮБОВЬЮ ·</textPath></text><text x="60" y="65" text-anchor="middle" font-family="Noto Serif Display, serif" font-size="15" fill="currentColor">1703</text></svg>
           </div>
           <p>Я филолог, влюблённый в&nbsp;её Величество&nbsp;— Классическую литературу! Вела уроки литературы в одном из престижных учебных заведений Санкт-Петербурга. Пройдя профессиональную переподготовку, разработала авторские литературные экскурсии, на которые приглашаю вас, уважаемые жители и гости Санкт-Петербурга.</p>
@@ -470,7 +477,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     </div>
   </div>
   <img class="rose" src="assets/img/rose.webp" alt="" loading="lazy">
-  <img class="engr" src="assets/img/engr-neva.jpg" alt="" loading="lazy">
+  <img class="engr" src="assets/img/engr-neva.webp" alt="" loading="lazy">
 </section>
 
 <section class="sec walks" id="walks">
@@ -481,12 +488,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <p class="lede rv">Истории, которых нет в учебниках. Каждая — из авторской экскурсии.</p>
     <div class="swipe-hint">Листайте вбок</div>
     <div class="plates">
-      <a class="plate rv" href="#t1"><div class="mat"><img src="assets/img/pl-pushkin.jpg" alt="" loading="lazy" width="800" height="1000"></div><h3>О чём мечтали на Фонтанке молодые Пушкин, Некрасов и Толстой</h3><small>О. Кипренский. Портрет А. С. Пушкина, 1827</small><span class="go">Экскурсия «Давно стихами говорит Нева…»</span></a>
-      <a class="plate rv" href="#t3"><div class="mat"><img src="assets/img/pl-blanc.jpg" alt="" loading="lazy" width="800" height="1000"></div><h3>Рецепт бланманже — любимого десерта пушкинских героев</h3><small>«Между жарким и бланманже…» — «Евгений Онегин», глава VI</small><span class="go">Экскурсия «Литературный бриллиант»</span></a>
-      <a class="plate rv" href="#t2"><div class="mat"><img src="assets/img/pl-romanov.jpg" alt="" loading="lazy" width="800" height="1000"></div><h3>Кому цесаревич Алексей написал: «Я Вас люблю всем моим маленьким сердцем»</h3><small>Семья Николая II, начало XX века</small><span class="go">Экскурсия «Серебряный век глазами Буллы»</span></a>
-      <a class="plate rv" href="#t1"><div class="mat"><img src="assets/img/pl-kazan.jpg" alt="" loading="lazy" width="800" height="1000"></div><h3>Кто из русских классиков не пропускал ни одного пожара в Петербурге</h3><small>В. Садовников. Панорама Невского проспекта, 1830-е</small><span class="go">Экскурсия «Давно стихами говорит Нева…»</span></a>
-      <a class="plate rv" href="#t4"><div class="mat"><img src="assets/img/pl-dore.jpg" alt="" loading="lazy" width="800" height="1000"></div><h3>Как пересеклись судьбы Шарля Перро и Ивана Тургенева</h3><small>Г. Доре. Иллюстрация к «Красной Шапочке» Ш. Перро</small><span class="go">Экскурсия «Тургеневский Петербург»</span></a>
-      <a class="plate rv" href="#t1"><div class="mat"><img src="assets/img/pl-duma.jpg" alt="" loading="lazy" width="800" height="1000"></div><h3>Почему на башне Городской думы вешали шары и разноцветные флаги</h3><small>Гостиный двор и башня Городской думы</small><span class="go">Экскурсия «Давно стихами говорит Нева…»</span></a>
+      <a class="plate rv" href="#t1"><div class="mat"><img src="assets/img/pl-pushkin.webp" alt="" loading="lazy" width="800" height="1000"></div><h3>О чём мечтали на Фонтанке молодые Пушкин, Некрасов и Толстой</h3><small>О. Кипренский. Портрет А. С. Пушкина, 1827</small><span class="go">Экскурсия «Давно стихами говорит Нева…»</span></a>
+      <a class="plate rv" href="#t3"><div class="mat"><img src="assets/img/pl-blanc.webp" alt="" loading="lazy" width="800" height="1000"></div><h3>Рецепт бланманже — любимого десерта пушкинских героев</h3><small>«Между жарким и бланманже…» — «Евгений Онегин», глава VI</small><span class="go">Экскурсия «Литературный бриллиант»</span></a>
+      <a class="plate rv" href="#t2"><div class="mat"><img src="assets/img/pl-romanov.webp" alt="" loading="lazy" width="800" height="1000"></div><h3>Кому цесаревич Алексей написал: «Я Вас люблю всем моим маленьким сердцем»</h3><small>Семья Николая II, начало XX века</small><span class="go">Экскурсия «Серебряный век глазами Буллы»</span></a>
+      <a class="plate rv" href="#t1"><div class="mat"><img src="assets/img/pl-kazan.webp" alt="" loading="lazy" width="800" height="1000"></div><h3>Кто из русских классиков не пропускал ни одного пожара в Петербурге</h3><small>В. Садовников. Панорама Невского проспекта, 1830-е</small><span class="go">Экскурсия «Давно стихами говорит Нева…»</span></a>
+      <a class="plate rv" href="#t4"><div class="mat"><img src="assets/img/pl-dore.webp" alt="" loading="lazy" width="800" height="1000"></div><h3>Как пересеклись судьбы Шарля Перро и Ивана Тургенева</h3><small>Г. Доре. Иллюстрация к «Красной Шапочке» Ш. Перро</small><span class="go">Экскурсия «Тургеневский Петербург»</span></a>
+      <a class="plate rv" href="#t1"><div class="mat"><img src="assets/img/pl-duma.webp" alt="" loading="lazy" width="800" height="1000"></div><h3>Почему на башне Городской думы вешали шары и разноцветные флаги</h3><small>Гостиный двор и башня Городской думы</small><span class="go">Экскурсия «Давно стихами говорит Нева…»</span></a>
     </div>
   </div>
 </section>
@@ -497,9 +504,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="swipe-hint">Листайте вбок</div>
     <div class="cards">
       <article class="card rv">
-        <a class="pic" href="#t1" aria-label="Маршрут и фото"><img src="assets/img/t1-0.jpg" alt="" loading="lazy" width="1200" height="750"><span class="chip">Пешеходная</span></a>
+        <a class="pic" href="#t1" aria-label="Маршрут и фото"><img src="assets/img/t1-0.webp" alt="" loading="lazy" width="1200" height="750"><span class="chip">Пешеходная</span></a>
         <div class="body">
-          <span class="medal"><img src="assets/img/m-pushkin.jpg" alt="" loading="lazy" width="300" height="300"></span>
+          <span class="medal"><img src="assets/img/m-pushkin.webp" alt="" loading="lazy" width="300" height="300"></span>
           <h3>«Давно стихами говорит Нева, страницей Гоголя ложится Невский…»</h3>
           <p>Петербург XIX века глазами молодых Пушкина, Некрасова и Толстого. Кто из классиков не пропускал ни одного пожара и где покупал сладости Достоевский.</p>
           <ul class="meta"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2.2-6.2L10 12l1.6-4.2 3 2.4 2.9.8M12.2 14.8l3.3 1.7.9 4.5M11.6 7.8 8 9.5l-1 3.5"/></svg><span>Пешеходная, мини-группа</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.3.2 3.9 1.8 4.5 4.8"/></svg><span>До 5 человек</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Метро «Гостиный двор»</span></li></ul>
@@ -510,9 +517,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </div>
       </article>
       <article class="card rv">
-        <a class="pic" href="#t2" aria-label="Маршрут и фото"><img src="assets/img/t2-0.jpg" alt="" loading="lazy" width="1200" height="750"><span class="chip">В фотосалоне Буллы</span></a>
+        <a class="pic" href="#t2" aria-label="Маршрут и фото"><img src="assets/img/t2-0.webp" alt="" loading="lazy" width="1200" height="750"><span class="chip">В фотосалоне Буллы</span></a>
         <div class="body">
-          <span class="medal"><img src="assets/img/m-mayak.jpg" alt="" loading="lazy" width="300" height="300"></span>
+          <span class="medal"><img src="assets/img/m-mayak.webp" alt="" loading="lazy" width="300" height="300"></span>
           <h3>Серебряный век глазами Карла Буллы, его сыновей и Моисея Наппельбаума</h3>
           <p>Старинный альбом в фотосалоне Буллы: Шаляпин, Комиссаржевская, Толстой, Маяковский. В конце можно сняться на камеру эпохи Буллы.</p>
           <ul class="meta"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Невский проспект, 54</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.3.2 3.9 1.8 4.5 4.8"/></svg><span>3–5 или 10–15 человек</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Вход в музей отдельно, 350 ₽</span></li></ul>
@@ -523,9 +530,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </div>
       </article>
       <article class="card rv">
-        <a class="pic" href="#t3" aria-label="Маршрут и фото"><img src="assets/img/t3-0.jpg" alt="" loading="lazy" width="1200" height="750"><span class="chip">С десертом в кафе</span></a>
+        <a class="pic" href="#t3" aria-label="Маршрут и фото"><img src="assets/img/t3-0.webp" alt="" loading="lazy" width="1200" height="750"><span class="chip">С десертом в кафе</span></a>
         <div class="body">
-          <span class="medal"><img src="assets/img/m-blanc.jpg" alt="" loading="lazy" width="300" height="300"></span>
+          <span class="medal"><img src="assets/img/m-blanc.webp" alt="" loading="lazy" width="300" height="300"></span>
           <h3>Литературный бриллиант на Невском проспекте</h3>
           <p>Кондитерская Вольфа и Беранже, где бывали Пушкин, Лермонтов, Крылов и Достоевский. В конце — бланманже, любимый десерт пушкинских героев.</p>
           <ul class="meta"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>1,5–2 часа</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.3.2 3.9 1.8 4.5 4.8"/></svg><span>Мини-группа</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Начало на Дворцовой площади</span></li></ul>
@@ -536,9 +543,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </div>
       </article>
       <article class="card rv">
-        <a class="pic" href="#t4" aria-label="Маршрут и фото"><img src="assets/img/t4-0.jpg" alt="" loading="lazy" width="1200" height="750"><span class="chip">Пешеходная</span></a>
+        <a class="pic" href="#t4" aria-label="Маршрут и фото"><img src="assets/img/t4-0.webp" alt="" loading="lazy" width="1200" height="750"><span class="chip">Пешеходная</span></a>
         <div class="body">
-          <span class="medal"><img src="assets/img/m-turgenev.jpg" alt="" loading="lazy" width="300" height="300"></span>
+          <span class="medal"><img src="assets/img/m-turgenev.webp" alt="" loading="lazy" width="300" height="300"></span>
           <h3>Тургеневский Петербург, или О Тургеневе с любовью</h3>
           <p>Дерзкий юноша, ставший послом русской культуры в Европе, и любовь длиною в жизнь. Как пересеклись судьбы Шарля Перро и Ивана Тургенева.</p>
           <ul class="meta"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2.2-6.2L10 12l1.6-4.2 3 2.4 2.9.8M12.2 14.8l3.3 1.7.9 4.5M11.6 7.8 8 9.5l-1 3.5"/></svg><span>Пешеходная, со смотровой площадкой</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.3.2 3.9 1.8 4.5 4.8"/></svg><span>2–5 человек</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Площадь Островского</span></li></ul>
@@ -568,16 +575,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <span class="sign">Одним словом, с Любовью!</span>
     </div>
     <div class="album3 rv">
-      <figure class="f1"><img src="assets/img/kd-1.jpg" alt="Нахимовцы на церемонии «Красной дорожки» в кафе Вольфа и Беранже" loading="lazy"><figcaption>Вольф и Беранже, 30 мая 2025</figcaption></figure>
-      <figure class="f2"><img src="assets/img/kd-2.jpg" alt="Галина Николаевна с учениками у памятника Тургеневу" loading="lazy"><figcaption>У памятника Тургеневу</figcaption></figure>
-      <figure class="f3"><img src="assets/img/kd-3.jpg" alt="Галина Николаевна с нахимовцами в фотосалоне Буллы" loading="lazy"><figcaption>В фотосалоне Буллы</figcaption></figure>
+      <figure class="f1"><img src="assets/img/kd-3.webp" alt="Галина Николаевна с нахимовцами в фотосалоне Буллы" loading="lazy"><figcaption>В фотосалоне Буллы</figcaption></figure>
+      <figure class="f2"><img src="assets/img/kd-2.webp" alt="Галина Николаевна с учениками у памятника Тургеневу" loading="lazy"><figcaption>У памятника Тургеневу</figcaption></figure>
+      <figure class="f3"><img src="assets/img/kd-1.webp" alt="Нахимовцы на церемонии «Красной дорожки» в кафе Вольфа и Беранже" loading="lazy"><figcaption>Вольф и Беранже</figcaption></figure>
     </div>
   </div>
   <div class="curve"></div>
 </section>
 
 <section class="sec" id="reviews">
-  <img class="engr" src="assets/img/engr-adm.jpg" alt="" loading="lazy">
+  <img class="engr" src="assets/img/engr-adm.webp" alt="" loading="lazy">
   <img class="flower-r" src="assets/img/peony.webp" alt="" loading="lazy">
   <div class="wrap">
     <h2 class="h2 rv">Отзывы</h2>
@@ -596,10 +603,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2 class="h2 rv">Литературный альбом</h2>
     <div class="swipe-hint">Листайте вбок</div>
     <div class="notes">
-      <a class="note rv" href="#a1"><img src="assets/img/a-chai.jpg" alt="" loading="lazy"><div><h3>О традиции чаепития в русской литературе</h3><p>Чехов, Толстой, Гоголь и Достоевский за одним столом</p><span>Читать</span></div></a>
-      <a class="note rv" href="#a2"><img src="assets/img/a-mayak.jpg" alt="" loading="lazy"><div><h3>Серебряный век в лицах</h3><p>Что фотограф рассказывал о человеке без слов</p><span>Читать</span></div></a>
-      <a class="note rv" href="#a3"><img src="assets/img/a-viardo.jpg" alt="" loading="lazy"><div><h3>Полина Виардо</h3><p>Любовь длиною в жизнь</p><span>Читать</span></div></a>
-      <a class="note rv" href="#a4"><img src="assets/img/a-baden.jpg" alt="" loading="lazy"><div><h3>Как Европа чтит Тургенева</h3><p>Интервью в Баден-Бадене</p><span>Читать</span></div></a>
+      <a class="note rv" href="#a1"><img src="assets/img/a-chai.webp" alt="" loading="lazy"><div><h3>О традиции чаепития в русской литературе</h3><p>Чехов, Толстой, Гоголь и Достоевский за одним столом</p><span>Читать</span></div></a>
+      <a class="note rv" href="#a2"><img src="assets/img/a-mayak.webp" alt="" loading="lazy"><div><h3>Серебряный век в лицах</h3><p>Что фотограф рассказывал о человеке без слов</p><span>Читать</span></div></a>
+      <a class="note rv" href="#a3"><img src="assets/img/a-viardo.webp" alt="" loading="lazy"><div><h3>Полина Виардо</h3><p>Любовь длиною в жизнь</p><span>Читать</span></div></a>
+      <a class="note rv" href="#a4"><img src="assets/img/a-baden.webp" alt="" loading="lazy"><div><h3>Как Европа чтит Тургенева</h3><p>Интервью в Баден-Бадене</p><span>Читать</span></div></a>
     </div>
   </div>
 </section>
@@ -618,7 +625,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section class="book" id="book">
   <div class="cap"></div>
-  <img class="engr gold" src="assets/img/engr-neva-gold.jpg" alt="" loading="lazy">
+  <img class="engr gold" src="assets/img/engr-neva-gold.webp" alt="" loading="lazy">
   <img class="lilac-b" src="assets/img/lilac.webp" alt="" loading="lazy">
   <div class="wrap">
     <div class="rv">
@@ -664,7 +671,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <a class="bg" href="#tours" aria-label="Закрыть"></a>
   <div class="panel">
     <a class="x" href="#tours" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
-    <div class="gal"><img src="assets/img/t1-g0.jpg" alt="" loading="lazy"><img src="assets/img/t1-g1.jpg" alt="" loading="lazy"><img src="assets/img/t1-g2.jpg" alt="" loading="lazy"><img src="assets/img/t1-g3.jpg" alt="" loading="lazy"><img src="assets/img/t1-g4.jpg" alt="" loading="lazy"><img src="assets/img/t1-g5.jpg" alt="" loading="lazy"><img src="assets/img/t1-g6.jpg" alt="" loading="lazy"><img src="assets/img/t1-g7.jpg" alt="" loading="lazy"></div>
+    <div class="gal"><img src="assets/img/t1-g0.webp" alt="" loading="lazy"><img src="assets/img/t1-g1.webp" alt="" loading="lazy"><img src="assets/img/t1-g2.webp" alt="" loading="lazy"><img src="assets/img/t1-g3.webp" alt="" loading="lazy"><img src="assets/img/t1-g4.webp" alt="" loading="lazy"><img src="assets/img/t1-g5.webp" alt="" loading="lazy"><img src="assets/img/t1-g6.webp" alt="" loading="lazy"><img src="assets/img/t1-g7.webp" alt="" loading="lazy"></div>
     <div class="in">
       <div class="txt">
         <h2>«Давно стихами говорит Нева, страницей Гоголя ложится Невский…»</h2>
@@ -685,7 +692,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <a class="bg" href="#tours" aria-label="Закрыть"></a>
   <div class="panel">
     <a class="x" href="#tours" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
-    <div class="gal"><img src="assets/img/t2-g0.jpg" alt="" loading="lazy"><img src="assets/img/t2-g1.jpg" alt="" loading="lazy"><img src="assets/img/t2-g2.jpg" alt="" loading="lazy"><img src="assets/img/t2-g3.jpg" alt="" loading="lazy"><img src="assets/img/t2-g4.jpg" alt="" loading="lazy"><img src="assets/img/t2-g5.jpg" alt="" loading="lazy"><img src="assets/img/t2-g6.jpg" alt="" loading="lazy"></div>
+    <div class="gal"><img src="assets/img/t2-g0.webp" alt="" loading="lazy"><img src="assets/img/t2-g1.webp" alt="" loading="lazy"><img src="assets/img/t2-g2.webp" alt="" loading="lazy"><img src="assets/img/t2-g3.webp" alt="" loading="lazy"><img src="assets/img/t2-g4.webp" alt="" loading="lazy"><img src="assets/img/t2-g5.webp" alt="" loading="lazy"><img src="assets/img/t2-g6.webp" alt="" loading="lazy"></div>
     <div class="in">
       <div class="txt">
         <h2>Серебряный век глазами Карла Буллы, его сыновей и Моисея Наппельбаума</h2>
@@ -706,7 +713,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <a class="bg" href="#tours" aria-label="Закрыть"></a>
   <div class="panel">
     <a class="x" href="#tours" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
-    <div class="gal"><img src="assets/img/t3-g0.jpg" alt="" loading="lazy"><img src="assets/img/t3-g1.jpg" alt="" loading="lazy"><img src="assets/img/t3-g2.jpg" alt="" loading="lazy"></div>
+    <div class="gal"><img src="assets/img/t3-g0.webp" alt="" loading="lazy"><img src="assets/img/t3-g1.webp" alt="" loading="lazy"><img src="assets/img/t3-g2.webp" alt="" loading="lazy"></div>
     <div class="in">
       <div class="txt">
         <h2>Литературный бриллиант на Невском проспекте</h2>
@@ -727,7 +734,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <a class="bg" href="#tours" aria-label="Закрыть"></a>
   <div class="panel">
     <a class="x" href="#tours" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
-    <div class="gal"><img src="assets/img/t4-g0.jpg" alt="" loading="lazy"><img src="assets/img/t4-g1.jpg" alt="" loading="lazy"><img src="assets/img/t4-g2.jpg" alt="" loading="lazy"><img src="assets/img/t4-g3.jpg" alt="" loading="lazy"><img src="assets/img/t4-g4.jpg" alt="" loading="lazy"><img src="assets/img/t4-g5.jpg" alt="" loading="lazy"><img src="assets/img/t4-g6.jpg" alt="" loading="lazy"></div>
+    <div class="gal"><img src="assets/img/t4-g0.webp" alt="" loading="lazy"><img src="assets/img/t4-g1.webp" alt="" loading="lazy"><img src="assets/img/t4-g2.webp" alt="" loading="lazy"><img src="assets/img/t4-g3.webp" alt="" loading="lazy"><img src="assets/img/t4-g4.webp" alt="" loading="lazy"><img src="assets/img/t4-g5.webp" alt="" loading="lazy"><img src="assets/img/t4-g6.webp" alt="" loading="lazy"></div>
     <div class="in">
       <div class="txt">
         <h2>Тургеневский Петербург, или О Тургеневе с любовью</h2>
@@ -749,7 +756,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="panel">
     <a class="x" href="#album" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
     <div class="story">
-      <figure><div class="imgw"><img src="assets/img/a-chai.jpg" alt=""></div><figcaption style="font:italic 400 14.5px/1.4 var(--display);color:var(--ink-3);margin-top:12px">«Чай и классики»</figcaption></figure>
+      <figure><div class="imgw"><img src="assets/img/a-chai.webp" alt=""></div><figcaption style="font:italic 400 14.5px/1.4 var(--display);color:var(--ink-3);margin-top:12px">«Чай и классики»</figcaption></figure>
       <div><h2>О традиции чаепития в русской литературе</h2><p>Чехов, Маяковский, Горький, Толстой, Гоголь, Достоевский и Тургенев за одним столом: блины, пирог, печенье и чай в подстаканниках.</p><p>Экскурсия в фотосалоне Буллы для мини-группы заканчивается рассказом о том, как проходили съёмки Л. Н. Толстого в Ясной Поляне. Вы узнаете о традиции чаепития в семье писателя и насладитесь чашечкой душистого чая.</p><a class="btn btn-ink" href="#t2">Экскурсия «Серебряный век глазами Буллы»</a></div>
     </div>
   </div>
@@ -759,7 +766,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="panel">
     <a class="x" href="#album" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
     <div class="story">
-      <figure><div class="imgw"><img src="assets/img/a-mayak.jpg" alt=""></div><figcaption style="font:italic 400 14.5px/1.4 var(--display);color:var(--ink-3);margin-top:12px">В. Маяковский. Фото: Виктор Булла</figcaption></figure>
+      <figure><div class="imgw"><img src="assets/img/a-mayak.webp" alt=""></div><figcaption style="font:italic 400 14.5px/1.4 var(--display);color:var(--ink-3);margin-top:12px">В. Маяковский. Фото: Виктор Булла</figcaption></figure>
       <div><h2>Серебряный век в лицах</h2><blockquote>В фотоизображении важнее всего человеческое лицо. И в этом лице самое дорогое — правдивость переживаний, черт характера.</blockquote><p>Рассматривая портреты Ф. Шаляпина, В. Комиссаржевской, Л. Толстого, А. Куприна, В. Маяковского, мы приоткрываем мир прошлого. А глядя на фотографии А. М. Горького, понимаем, как важно для характеристики человека изображение рук.</p><p>Продолжая рассматривать снимки, мы делаем «открытие»: фотограф нашёл способ передать движение в связи с характером портретируемого.</p><a class="btn btn-ink" href="#t2">Экскурсия «Серебряный век глазами Буллы»</a></div>
     </div>
   </div>
@@ -769,7 +776,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="panel">
     <a class="x" href="#album" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
     <div class="story">
-      <figure><div class="imgw"><img src="assets/img/a-viardo.jpg" alt=""></div><figcaption style="font:italic 400 14.5px/1.4 var(--display);color:var(--ink-3);margin-top:12px">П. Соколов. Портрет Полины Виардо</figcaption></figure>
+      <figure><div class="imgw"><img src="assets/img/a-viardo.webp" alt=""></div><figcaption style="font:italic 400 14.5px/1.4 var(--display);color:var(--ink-3);margin-top:12px">П. Соколов. Портрет Полины Виардо</figcaption></figure>
       <div><h2>Полина Виардо</h2><p>Гуляя по Невскому проспекту, заглянем в старинный особняк, в котором И. С. Тургенев не только поддался всеобщему увлечению искусством Полины Виардо, европейской знаменитости, но и попал под огромное обаяние её личности.</p><p>Это история о страстной любви длиною в жизнь и о том, как русская литература покорила мир.</p><a class="btn btn-ink" href="#t4">Экскурсия «Тургеневский Петербург»</a></div>
     </div>
   </div>
@@ -779,7 +786,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="panel">
     <a class="x" href="#album" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
     <div class="story">
-      <figure><div class="imgw"><img src="assets/img/a-baden.jpg" alt=""></div><figcaption style="font:italic 400 14.5px/1.4 var(--display);color:var(--ink-3);margin-top:12px">Интервью с Ренате Эфферн, председателем Тургеневского общества. Германия, Баден-Баден</figcaption></figure>
+      <figure><div class="imgw"><img src="assets/img/a-baden.webp" alt=""></div><figcaption style="font:italic 400 14.5px/1.4 var(--display);color:var(--ink-3);margin-top:12px">Интервью с Ренате Эфферн, председателем Тургеневского общества. Германия, Баден-Баден</figcaption></figure>
       <div><h2>Как Европа чтит Тургенева</h2><p>«Как участник юбилейных торжеств в Баден-Бадене, я поделюсь впечатлениями о том, как Европа чтит память русского гения».</p><p>Галина Николаевна побывала в местах, где Тургенев прожил несколько лет рядом с семьёй Виардо, и поговорила с председателем Тургеневского общества.</p><a class="btn btn-ink" href="#t4">Экскурсия «Тургеневский Петербург»</a></div>
     </div>
   </div>
@@ -795,11 +802,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </div>
 
 <script>
-document.documentElement.classList.add('js');
+// Фото не ждут прокрутки: как только загружен первый экран, подтягиваем в фоне всё остальное,
+// сначала страницу, потом галереи в окнах. Иначе на медленной сети при листании видно пустые рамки.
+window.addEventListener('load',function(){
+  document.querySelectorAll('img[loading=lazy]').forEach(function(i){if(!i.closest('.sheet'))i.loading='eager'});
+  setTimeout(function(){document.querySelectorAll('.sheet img[loading=lazy]').forEach(function(i){i.loading='eager'})},1200);
+});
 (function(){
   var els=document.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px 12% 0px'});
   els.forEach(function(e){io.observe(e)});
 })();
 // Окна открываем без перехода по якорю: страница остаётся на месте, закрытие возвращает туда же.
