@@ -48,8 +48,8 @@ p{text-wrap:pretty}
 .h2{font-size:clamp(38px,4vw,60px);margin-bottom:16px}
 .h2::before{content:"";display:block;width:44px;height:1px;background:var(--gold);margin-bottom:24px}
 .lede{color:var(--ink-2);font-size:18px;max-width:52ch;margin-bottom:44px}
-#tours .h2,#reviews .h2,#album .h2,#how .h2{margin-bottom:44px}
-@media (max-width:760px){#tours .h2,#reviews .h2,#album .h2,#how .h2{margin-bottom:28px}}
+#tours .h2,#reviews .h2,#recommend .h2,#how .h2{margin-bottom:44px}
+@media (max-width:760px){#tours .h2,#reviews .h2,#recommend .h2,#how .h2{margin-bottom:28px}}
 
 .top{position:absolute;inset:0 0 auto;z-index:20;color:var(--on-wine)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:92px;gap:24px}
@@ -161,7 +161,8 @@ p{text-wrap:pretty}
 .card .medal{position:absolute;right:30px;top:-46px;width:92px;height:92px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #FFFDF9,0 0 0 5px var(--gold),0 14px 26px -12px rgba(42,29,30,.55);z-index:2}
 .card .medal img{width:100%;height:100%;object-fit:cover}
 .card h3{font-size:clamp(25px,2vw,30px);margin-bottom:12px;padding-right:96px;min-height:2.16em}
-.card p{color:var(--ink-2);font-size:16px;margin-bottom:20px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.8em}
+.card p{color:var(--ink-2);font-size:16px;margin-bottom:20px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;min-height:6.4em}
+.card .wl{display:block;font:italic 400 21px/1.4 var(--display);color:var(--gold-ink);margin:-4px 0 16px;max-width:40ch}
 .meta{list-style:none;display:grid;gap:9px;margin-bottom:24px;font-size:15px;color:var(--ink-2)}
 .meta li{display:flex;gap:10px;align-items:center}
 .meta svg{width:18px;height:18px;flex:none;color:var(--gold-ink)}
@@ -170,11 +171,13 @@ p{text-wrap:pretty}
 .price span{display:block;font-size:13px;color:var(--ink-3);margin-top:5px}
 .card .acts{display:flex;gap:10px}
 .card .acts .btn{min-height:46px;padding:0 20px;font-size:15px}
-.soon{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:40px;align-items:center;margin-top:34px;padding:34px 44px;border-radius:var(--r);background:linear-gradient(120deg,#FFFDF9 0%,#F6EEF4 100%);box-shadow:0 1px 2px rgba(42,29,30,.05),0 30px 60px -36px rgba(58,18,25,.4);overflow:hidden}
-.soon::after{content:"";position:absolute;inset:10px;border:1px dashed rgba(142,122,168,.5);border-radius:12px;pointer-events:none}
-.soon img{width:120px;transform:rotate(-12deg);margin:-30px 0}
-.soon h3{font-size:30px;margin-bottom:6px}
-.soon p{color:var(--ink-2)}
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .pic{flex:0 0 40%;aspect-ratio:auto;margin:18px 0 18px 18px;min-height:440px}
+.card.wide .pic img{object-position:50% 40%}
+.card.wide .body{padding:46px 52px 40px}
+.card.wide .medal{top:34px;right:40px}
+.card.wide h3{font-size:clamp(32px,3vw,44px);min-height:0;margin-bottom:16px}
+.card.wide p{-webkit-line-clamp:4;min-height:0;max-width:54ch;font-size:17px}
 .swipe-hint{display:none}
 
 /* ——— «Красная дорожка» ——— */
@@ -198,6 +201,17 @@ p{text-wrap:pretty}
 .album3 .f2 img{aspect-ratio:4/3}
 .album3 .f3{left:2%;top:372px;width:44%;transform:rotate(-1.5deg);z-index:2}
 .album3 .f3 img{aspect-ratio:4/3}
+.red .wrap.kd-main{padding-bottom:64px}
+.red .kd-last{font:italic 400 21px/1.4 var(--display);color:var(--on-wine)}
+.red .wrap.kd-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:center;padding:0 0 140px}
+.red .kd-note{font:italic 400 clamp(22px,2vw,29px)/1.4 var(--display);color:var(--on-wine);max-width:30ch;margin:0}
+.kd-pics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start}
+.kd-pics figure{position:relative;background:#fff;padding:12px 12px 46px;box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+.kd-pics figure:nth-child(1){transform:rotate(-2deg)}
+.kd-pics figure:nth-child(2){transform:rotate(2.5deg);margin-top:56px}
+.kd-pics img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.kd-pics .letter img{aspect-ratio:auto}
+.kd-pics figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:400 22px/1 var(--script);color:var(--ink-2)}
 
 /* ——— отзывы ——— */
 .quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
@@ -210,15 +224,14 @@ p{text-wrap:pretty}
 /* ——— литературный альбом ——— */
 .alb{background:linear-gradient(180deg,transparent 0%,rgba(226,208,180,.42) 100%)}
 #how{background:linear-gradient(180deg,rgba(226,208,180,.42) 0%,transparent 100%)}
-.notes{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:24px}
-.note{position:relative;border-radius:var(--r);overflow:hidden;min-height:460px;display:flex;align-items:flex-end;color:#fff;box-shadow:0 26px 50px -32px rgba(58,18,25,.55)}
-.note img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.note:hover img{transform:scale(1.045)}
-.note::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(32,9,13,.92) 0%,rgba(32,9,13,.5) 40%,rgba(32,9,13,0) 70%)}
-.note div{position:relative;z-index:1;padding:26px}
-.note h3{font-size:26px;margin-bottom:8px}
-.note p{font-size:15px;color:rgba(255,255,255,.84);margin-bottom:12px}
-.note span{font-size:14px;color:var(--gold-hi);border-bottom:1px solid rgba(230,203,146,.5);padding-bottom:2px}
+.rec{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:80px;align-items:center}
+.rec-video{position:relative;background:#FFFCF6;padding:14px;box-shadow:0 1px 2px rgba(42,29,30,.06),0 34px 60px -34px rgba(42,29,30,.55);transform:rotate(-1.5deg)}
+.rec-video::after{content:"";position:absolute;inset:7px;border:1px solid rgba(201,164,98,.55);pointer-events:none}
+.rec-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#2A1D1E}
+.rec-kind{display:block;font:italic 400 19px/1 var(--display);color:var(--gold-ink);margin-bottom:16px}
+.rec h3{font-size:clamp(30px,3vw,46px);line-height:1.12;margin-bottom:22px;max-width:18ch}
+.rec blockquote{font:italic 400 23px/1.45 var(--display);color:var(--ink);margin:0 0 20px;padding-left:20px;border-left:2px solid var(--gold);max-width:34ch}
+.rec p{color:var(--ink-2);max-width:50ch;margin-bottom:26px}
 
 /* ——— как записаться ——— */
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}
@@ -293,15 +306,22 @@ p{text-wrap:pretty}
 .form .btn{width:100%;margin-top:8px}
 footer{background:var(--wine-deep);color:var(--on-wine-3);font-size:14px;padding:28px 0 34px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer{padding-top:0}
+footer .author{flex:1 0 100%;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:48px;padding:72px 0 48px;margin-bottom:4px;border-bottom:1px solid rgba(201,164,98,.2)}
+footer .author h3{font-size:28px;color:var(--on-wine)}
+footer .author p{font-size:17px;line-height:1.65;color:var(--on-wine-2);max-width:62ch}
+footer .author .sign{display:block;font:400 32px/1 var(--script);color:var(--gold-hi);margin-top:18px}
+footer .author small{display:block;font:italic 400 14.5px/1.3 var(--display);color:var(--on-wine-3);margin-top:6px}
 
 @media (max-width:1180px){
   .wrap{width:calc(100% - 48px)}
   .nav{gap:18px;font-size:14px}
   .plates{gap:34px 22px}.plate .mat{padding:12px}.plate .mat::after{inset:6px}.plate h3{font-size:20px}.plate small{font-size:13.5px}
-  .notes{grid-template-columns:repeat(2,minmax(0,1fr))}
   .portrait .sprig{left:-70px;width:170px}
 }
-@media (max-width:1060px){.nav{display:none}}
+@media (max-width:1280px){.nav{gap:18px;font-size:14px}}
+@media (max-width:1100px){.nav{display:none}}
+.nav a{white-space:nowrap}
 
 @media (max-width:760px){
   body{font-size:16px}
@@ -364,18 +384,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .swipe-hint::after{content:"";flex:none;width:28px;height:1px;background:var(--gold)}
   .walks .sprig2{width:140px;right:-50px;top:10px}
   .plate h3{font-size:19px}.plate small{font-size:13px}
-  .card .pic{margin:12px 12px 0}
-  .card .body{padding:22px 20px 22px}
+  .card .pic{margin:12px 12px 0;aspect-ratio:16/9}
+  .card .body{padding:20px 20px 18px}
   .card .medal{width:70px;height:70px;right:18px;top:-36px}
   .card h3{font-size:22px;padding-right:66px}
-  .card p{font-size:14.5px;margin-bottom:14px}
-  .meta{font-size:13.5px;gap:7px;margin-bottom:16px}
-  .card .foot{flex-direction:column;align-items:stretch;gap:14px;padding-top:16px}
+  .card p{font-size:14.5px;margin-bottom:14px;display:block;-webkit-line-clamp:none;overflow:visible;min-height:0}
+  .card .wl{display:none}
+  .meta{font-size:13.5px;gap:7px;margin-bottom:12px}
+  .card .foot{flex-direction:column;align-items:stretch;gap:10px;padding-top:12px}
   .price b{font-size:26px}
   .card .acts .btn{flex:1;min-height:44px;padding:0 12px;font-size:14px}
-  .soon{grid-template-columns:1fr;gap:12px;padding:26px 22px}
-  .soon img{width:84px;position:absolute;right:-10px;top:10px;margin:0}
-  .soon h3{font-size:24px;padding-right:60px}
+  .card.wide{grid-column:auto;flex-direction:column}
+  .card.wide .pic{flex:none;aspect-ratio:16/9;min-height:0;margin:12px 12px 0}
+  .card.wide .pic img{object-position:50% 62%}
+  .card.wide .body{padding:20px 20px 18px}
+  .card.wide .medal{top:-36px;right:18px}
+  .card.wide h3{font-size:22px}
+  .card.wide p{font-size:14.5px}
   .red .wrap{grid-template-columns:1fr;gap:34px;padding:76px 0 86px}
   .red .cap{height:54px}
   .ribbon{height:120px;width:20px;left:18px;top:14px}
@@ -386,7 +411,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .album3 figcaption{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
   .album3 figure img{aspect-ratio:4/3!important}
   .q{padding:26px 22px}.q p{font-size:19px}
-  .note{min-height:380px}.note h3{font-size:23px}
+  .red .wrap.kd-main{padding-bottom:30px}
+  .red .kd-last{font-size:19px}
+  .red .wrap.kd-row{grid-template-columns:1fr;gap:18px;padding:0 0 86px}
+  .red .kd-note{font-size:20px;max-width:none}
+  .kd-pics{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:78%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:10px 18px 26px;scrollbar-width:none}
+  .kd-pics::-webkit-scrollbar{display:none}
+  .kd-pics figure{transform:none!important;margin:0!important;scroll-snap-align:center;padding:10px 10px 40px}
+  .kd-pics img,.kd-pics .letter img{aspect-ratio:4/3;object-fit:cover;object-position:50% 30%}
+  .kd-pics figcaption{font-size:18px}
+  .rec{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto auto 1fr auto auto;column-gap:18px;row-gap:0;align-items:start}
+  .rec-video{grid-row:1/4;grid-column:1;padding:8px;transform:none;margin-bottom:22px}
+  .rec p{margin-bottom:16px}.rec-video::after{inset:4px}
+  .rec-kind{font-size:16px;margin-bottom:10px}
+  .rec h3{font-size:21px;margin-bottom:12px}
+  .rec blockquote{font-size:16px;padding-left:12px;margin-bottom:0}
+  .rec p,.rec .btn{grid-column:1/-1}
+  .rec-txt{display:contents}
+  .rec-txt>.rec-kind,.rec-txt>h3,.rec-txt>blockquote{grid-column:2}
+  footer .author{grid-template-columns:1fr;gap:14px;padding:48px 0 32px}
+  footer .author h3{font-size:24px}
+  footer .author p{font-size:15.5px}
   .steps{grid-template-columns:1fr 1fr;gap:22px 16px}
   .steps::before{display:none}
   .step i{width:40px;height:40px;font-size:18px;margin-bottom:12px}
@@ -422,7 +467,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <span><b>Галина Можерова</b><small>литературные экскурсии</small></span>
     </a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#letter">О себе</a><a href="#walks">Что ждёт</a><a href="#tours">Экскурсии</a><a href="#red">«Красная дорожка»</a><a href="#album">Альбом</a><a href="#book">Контакты</a>
+      <a href="#letter">О себе</a><a href="#walks">Что Вас ожидает</a><a href="#tours">Экскурсии</a><a href="#red">«Красная дорожка»</a><a href="#recommend">Рекомендую</a><a href="#book">Контакты</a>
     </nav>
     <a class="btn btn-ghost" href="#book">Записаться</a>
   </div>
@@ -470,7 +515,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
             <svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="44" stroke="currentColor" stroke-width="1.6"/><circle cx="60" cy="60" r="31" stroke="currentColor" stroke-width="1"/><path id="pm" d="M60 22a38 38 0 1 1 0 76a38 38 0 1 1 0-76" fill="none"/><text font-family="Noto Serif Display, serif" font-size="10.5" letter-spacing="2" fill="currentColor"><textPath href="#pm">САНКТЪ-ПЕТЕРБУРГЪ · С ЛЮБОВЬЮ ·</textPath></text><text x="60" y="65" text-anchor="middle" font-family="Noto Serif Display, serif" font-size="15" fill="currentColor">1703</text></svg>
           </div>
           <p>Я филолог, влюблённый в&nbsp;её Величество&nbsp;— Классическую литературу! Вела уроки литературы в одном из престижных учебных заведений Санкт-Петербурга. Пройдя профессиональную переподготовку, разработала авторские литературные экскурсии, на которые приглашаю вас, уважаемые жители и гости Санкт-Петербурга.</p>
-          <span class="sign">Одним словом, с Любовью!</span>
           <span class="who">Галина Николаевна Можерова</span>
         </article>
       </div>
@@ -484,7 +528,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <img class="manu" src="assets/img/manuscript.webp" alt="" loading="lazy">
   <img class="sprig2" src="assets/img/rose.webp" alt="" loading="lazy">
   <div class="wrap">
-    <h2 class="h2 rv">Что ждёт на прогулках</h2>
+    <h2 class="h2 rv">Что Вас ожидает на прогулках</h2>
     <p class="lede rv">Истории, которых нет в учебниках. Каждая — из авторской экскурсии.</p>
     <div class="swipe-hint">Листайте вбок</div>
     <div class="plates">
@@ -493,7 +537,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <a class="plate rv" href="#t2"><div class="mat"><img src="assets/img/pl-romanov.webp" alt="" loading="lazy" width="800" height="1000"></div><h3>Кому цесаревич Алексей написал: «Я Вас люблю всем моим маленьким сердцем»</h3><small>Семья Николая II, начало XX века</small><span class="go">Экскурсия «Серебряный век глазами Буллы»</span></a>
       <a class="plate rv" href="#t1"><div class="mat"><img src="assets/img/pl-kazan.webp" alt="" loading="lazy" width="800" height="1000"></div><h3>Кто из русских классиков не пропускал ни одного пожара в Петербурге</h3><small>В. Садовников. Панорама Невского проспекта, 1830-е</small><span class="go">Экскурсия «Давно стихами говорит Нева…»</span></a>
       <a class="plate rv" href="#t4"><div class="mat"><img src="assets/img/pl-dore.webp" alt="" loading="lazy" width="800" height="1000"></div><h3>Как пересеклись судьбы Шарля Перро и Ивана Тургенева</h3><small>Г. Доре. Иллюстрация к «Красной Шапочке» Ш. Перро</small><span class="go">Экскурсия «Тургеневский Петербург»</span></a>
-      <a class="plate rv" href="#t1"><div class="mat"><img src="assets/img/pl-duma.webp" alt="" loading="lazy" width="800" height="1000"></div><h3>Почему на башне Городской думы вешали шары и разноцветные флаги</h3><small>Гостиный двор и башня Городской думы</small><span class="go">Экскурсия «Давно стихами говорит Нева…»</span></a>
+      <a class="plate rv" href="#t5"><div class="mat"><img src="assets/img/pl-gau.webp" alt="" loading="lazy" width="800" height="1000"></div><h3>В каком доме жил художник, написавший несколько портретов Натальи Николаевны Пушкиной</h3><small>В. И. Гау. Н. Н. Пушкина, 1843</small><span class="go">Экскурсия «Пушкинский Петербург»</span></a>
     </div>
   </div>
 </section>
@@ -503,10 +547,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <h2 class="h2 rv">Авторские экскурсии</h2>
     <div class="swipe-hint">Листайте вбок</div>
     <div class="cards">
+      <article class="card rv wide">
+        <a class="pic" href="#t5" aria-label="Маршрут и фото"><img src="assets/img/t5-0.webp" alt="" loading="lazy" width="1200" height="750"><span class="chip">Новая экскурсия</span></a>
+        <div class="body">
+          <span class="medal"><img src="assets/img/m-pushkin.webp" alt="" loading="lazy" width="300" height="300"></span>
+          <h3>Пушкинский Петербург</h3><span class="wl">«Слегка за шалости бранил и в Летний сад гулять водил»</span>
+          <p>Летний сад, где гулял маленький Онегин, дом художника В. И. Гау, автора портретов Натальи Николаевны, и памятники поэту.</p>
+          <ul class="meta"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Летний сад и центр Петербурга</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.3.2 3.9 1.8 4.5 4.8"/></svg><span>Мини-группа</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Дату и время выбираете вы</span></li></ul>
+          <div class="foot">
+            <div class="price"><b>По запросу</b><span>цену назовёт Галина Николаевна</span></div>
+            <div class="acts"><a class="btn btn-line" href="#t5">Маршрут и фото</a><a class="btn btn-ink" href="#book">Записаться</a></div>
+          </div>
+        </div>
+      </article>
       <article class="card rv">
         <a class="pic" href="#t1" aria-label="Маршрут и фото"><img src="assets/img/t1-0.webp" alt="" loading="lazy" width="1200" height="750"><span class="chip">Пешеходная</span></a>
         <div class="body">
-          <span class="medal"><img src="assets/img/m-pushkin.webp" alt="" loading="lazy" width="300" height="300"></span>
+          <span class="medal"><img src="assets/img/m-tolstoy.webp" alt="" loading="lazy" width="300" height="300"></span>
           <h3>«Давно стихами говорит Нева, страницей Гоголя ложится Невский…»</h3>
           <p>Петербург XIX века глазами молодых Пушкина, Некрасова и Толстого. Кто из классиков не пропускал ни одного пожара и где покупал сладости Достоевский.</p>
           <ul class="meta"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2.2-6.2L10 12l1.6-4.2 3 2.4 2.9.8M12.2 14.8l3.3 1.7.9 4.5M11.6 7.8 8 9.5l-1 3.5"/></svg><span>Пешеходная, мини-группа</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.3.2 3.9 1.8 4.5 4.8"/></svg><span>До 5 человек</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Метро «Гостиный двор»</span></li></ul>
@@ -521,7 +578,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div class="body">
           <span class="medal"><img src="assets/img/m-mayak.webp" alt="" loading="lazy" width="300" height="300"></span>
           <h3>Серебряный век глазами Карла Буллы, его сыновей и Моисея Наппельбаума</h3>
-          <p>Старинный альбом в фотосалоне Буллы: Шаляпин, Комиссаржевская, Толстой, Маяковский. В конце можно сняться на камеру эпохи Буллы.</p>
+          <p>Старинный альбом в фотосалоне Буллы: Шаляпин, Комиссаржевская, Толстой, Маяковский. Смотровая терраса станет лучшим завершением прогулки.</p>
           <ul class="meta"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Невский проспект, 54</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.3.2 3.9 1.8 4.5 4.8"/></svg><span>3–5 или 10–15 человек</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Вход в музей отдельно, 350 ₽</span></li></ul>
           <div class="foot">
             <div class="price"><b>от 500 ₽</b><span>с человека в мини-группе</span></div>
@@ -534,7 +591,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div class="body">
           <span class="medal"><img src="assets/img/m-blanc.webp" alt="" loading="lazy" width="300" height="300"></span>
           <h3>Литературный бриллиант на Невском проспекте</h3>
-          <p>Кондитерская Вольфа и Беранже, где бывали Пушкин, Лермонтов, Крылов и Достоевский. В конце — бланманже, любимый десерт пушкинских героев.</p>
+          <p>Кондитерская Вольфа и Беранже, где бывали Пушкин, Лермонтов, Крылов и Достоевский. Кульминация маршрута — чаепитие в интерьерах, стилизованных под салон XIX века.</p>
           <ul class="meta"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>1,5–2 часа</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.3.2 3.9 1.8 4.5 4.8"/></svg><span>Мини-группа</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Начало на Дворцовой площади</span></li></ul>
           <div class="foot">
             <div class="price"><b>1 150 ₽</b><span>с человека</span></div>
@@ -547,7 +604,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div class="body">
           <span class="medal"><img src="assets/img/m-turgenev.webp" alt="" loading="lazy" width="300" height="300"></span>
           <h3>Тургеневский Петербург, или О Тургеневе с любовью</h3>
-          <p>Дерзкий юноша, ставший послом русской культуры в Европе, и любовь длиною в жизнь. Как пересеклись судьбы Шарля Перро и Ивана Тургенева.</p>
+          <p>Это история о дерзком юноше, который стал послом русской культуры в Европе, и о страстной любви длиною в жизнь. Вас ждут уникальные факты, неочевидные связи и захватывающие истории.</p>
           <ul class="meta"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2.2-6.2L10 12l1.6-4.2 3 2.4 2.9.8M12.2 14.8l3.3 1.7.9 4.5M11.6 7.8 8 9.5l-1 3.5"/></svg><span>Пешеходная, со смотровой площадкой</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.9-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.3.2 3.9 1.8 4.5 4.8"/></svg><span>2–5 человек</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg><span>Площадь Островского</span></li></ul>
           <div class="foot">
             <div class="price"><b>1 500 ₽</b><span>с человека</span></div>
@@ -556,28 +613,37 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </div>
       </article>
     </div>
-    <div class="soon rv">
-      <img src="assets/img/lilac.webp" alt="" loading="lazy">
-      <div><h3>Ещё три прогулки готовятся</h3><p>Оставьте телефон или почту — Галина Николаевна напишет, когда откроется запись.</p></div>
-      <a class="btn btn-line" href="#book">Узнать первым</a>
-    </div>
   </div>
 </section>
 
 <section class="sec red" id="red">
   <div class="cap"></div>
   <i class="ribbon" aria-hidden="true"></i>
-  <div class="wrap">
+  <!-- 29.11: текст — её документ «К Д идея»; все фото — из «Литературного кафе Вольфа и Беранже» -->
+  <div class="wrap kd-main">
     <div class="rv">
       <h2 class="h2">«Красная дорожка»</h2>
       <p class="big">«Люблю всех моих учеников! Но особенно мне интересны те ребята, у которых на моих уроках сияют глаза!»</p>
-      <p>Для них Галина Николаевна учредила литературную премию «Красная дорожка». В 2025 году церемония прошла в кафе Вольфа и Беранже: дипломы, любимые стихи и десерт Пушкина.</p>
-      <span class="sign">Одним словом, с Любовью!</span>
+      <p>А раз горят глаза, значит, мальчики думают! Сопереживают! Спорят! Вот для них лет десять тому назад я учредила литературную премию «Красная дорожка». Создала в&nbsp;знак благодарности тем ребятам, с&nbsp;кем мне было приятно общаться не только на уроках, но и на встречах в&nbsp;литературном клубе «Зелёная лампа», совместных экскурсиях, при подготовке к&nbsp;творческим конкурсам. Итоги подводим один раз в&nbsp;год.</p>
+      <input type="checkbox" id="kd-more" class="more-t"><label for="kd-more" class="more-lbl">Читать дальше</label>
+      <div class="rest">
+        <p>Когда-то шествовать по красному ковру могли только Боги! На нашу «Красную дорожку» приглашаются талантливые нахимовцы, которых объединяет любовь к&nbsp;русскому языку и&nbsp;великой русской литературе, именуемой Классикой.</p>
+        <p>Выбор пал на красный цвет не случайно. Красный цвет со времён Древнего Рима считается символом творчества и&nbsp;вдохновения!</p>
+        <p class="kd-last">Обладателем премии «Красная дорожка» может стать каждый. Нужно только захотеть!</p>
+        <span class="sign">Галина Николаевна</span>
+      </div>
     </div>
     <div class="album3 rv">
-      <figure class="f1"><img src="assets/img/kd-3.webp" alt="Галина Николаевна с нахимовцами в фотосалоне Буллы" loading="lazy"><figcaption>В фотосалоне Буллы</figcaption></figure>
-      <figure class="f2"><img src="assets/img/kd-2.webp" alt="Галина Николаевна с учениками у памятника Тургеневу" loading="lazy"><figcaption>У памятника Тургеневу</figcaption></figure>
-      <figure class="f3"><img src="assets/img/kd-1.webp" alt="Нахимовцы на церемонии «Красной дорожки» в кафе Вольфа и Беранже" loading="lazy"><figcaption>Вольф и Беранже</figcaption></figure>
+      <figure class="f1"><img src="assets/img/kd-1.webp" alt="Нахимовцы за столом в «Литературном кафе Вольфа и Беранже»" loading="lazy"><figcaption>Церемония в&nbsp;кафе</figcaption></figure>
+      <figure class="f2"><img src="assets/img/kd-2.webp" alt="Галина Николаевна вручает диплом «Красной дорожки»" loading="lazy"><figcaption>Вручение диплома</figcaption></figure>
+      <figure class="f3"><img src="assets/img/kd-3.webp" alt="Галина Николаевна с учениками за чаем в «Литературном кафе»" loading="lazy"><figcaption>За чаем</figcaption></figure>
+    </div>
+  </div>
+  <div class="wrap kd-row rv">
+    <p class="kd-note">Неоднократно церемония награждения была проведена в&nbsp;«Литературном кафе Вольфа и&nbsp;Беранже» на&nbsp;Невском проспекте.</p>
+    <div class="kd-pics">
+      <figure class="letter"><img src="assets/img/kd-5.webp" alt="Благодарственное письмо Галины Николаевны сотрудникам «Литературного кафе»" loading="lazy"><figcaption>Благодарственное письмо</figcaption></figure>
+      <figure><img src="assets/img/kd-4.webp" alt="Галина Николаевна в «Литературном кафе»" loading="lazy"><figcaption>В «Литературном кафе»</figcaption></figure>
     </div>
   </div>
   <div class="curve"></div>
@@ -597,16 +663,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
-<section class="sec alb" id="album">
+<!-- 29.11: вместо «Литературного альбома» — её раздел. Сюда же пойдут её фото, видео и анонсы выставок -->
+<section class="sec alb" id="recommend">
   <img class="flower-l" src="assets/img/peony.webp" alt="" loading="lazy">
   <div class="wrap">
-    <h2 class="h2 rv">Литературный альбом</h2>
-    <div class="swipe-hint">Листайте вбок</div>
-    <div class="notes">
-      <a class="note rv" href="#a1"><img src="assets/img/a-chai.webp" alt="" loading="lazy"><div><h3>О традиции чаепития в русской литературе</h3><p>Чехов, Толстой, Гоголь и Достоевский за одним столом</p><span>Читать</span></div></a>
-      <a class="note rv" href="#a2"><img src="assets/img/a-mayak.webp" alt="" loading="lazy"><div><h3>Серебряный век в лицах</h3><p>Что фотограф рассказывал о человеке без слов</p><span>Читать</span></div></a>
-      <a class="note rv" href="#a3"><img src="assets/img/a-viardo.webp" alt="" loading="lazy"><div><h3>Полина Виардо</h3><p>Любовь длиною в жизнь</p><span>Читать</span></div></a>
-      <a class="note rv" href="#a4"><img src="assets/img/a-baden.webp" alt="" loading="lazy"><div><h3>Как Европа чтит Тургенева</h3><p>Интервью в Баден-Бадене</p><span>Читать</span></div></a>
+    <h2 class="h2 rv">Рекомендую посетить, посмотреть, прочитать…</h2>
+    <div class="rec rv">
+      <figure class="rec-video">
+        <video controls playsinline preload="none" poster="assets/img/rec-turgenev.webp" width="720" height="1280"><source src="assets/video/turgenev.mp4" type="video/mp4"></video>
+      </figure>
+      <div class="rec-txt">
+        <span class="rec-kind">Посмотреть</span>
+        <h3>Приглашение на&nbsp;«Тургеневский Петербург»</h3>
+        <blockquote>«Встретить Вас на своём пути было величайшим счастьем в&nbsp;моей жизни»</blockquote>
+        <p>Минута с&nbsp;Галиной Николаевной: она приглашает на&nbsp;авторскую экскурсию о&nbsp;Тургеневе и&nbsp;Полине Виардо. Запись предварительная, мини-группы.</p>
+        <a class="btn btn-ink" href="#t4">Об экскурсии</a>
+      </div>
     </div>
   </div>
 </section>
@@ -618,7 +690,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="step"><i>1</i><b>Выберите экскурсию</b><span>И удобный день: расписания нет, подстроимся под вас.</span></div>
       <div class="step"><i>2</i><b>Оставьте заявку</b><span>Через форму ниже, по телефону или во ВКонтакте.</span></div>
       <div class="step"><i>3</i><b>Получите ответ</b><span>Галина Николаевна ответит в тот же день и назовёт время и место встречи.</span></div>
-      <div class="step"><i>4</i><b>Гуляем</b><span>Встречаемся у метро «Гостиный двор» или у фотосалона Буллы.</span></div>
+      <div class="step"><i>4</i><b>Место встречи</b><span>Своё у каждой прогулки: метро «Гостиный двор», фотосалон Буллы, Дворцовая площадь или площадь Островского.</span></div>
     </div>
   </div>
 </section>
@@ -632,22 +704,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <h2 class="h2">Записаться на экскурсию</h2>
       <p class="leadp">Напишите, какая прогулка и какой день вам подходят. Галина Николаевна ответит в тот же день.</p>
       <div class="contacts">
-        <a href="#book"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg></i><span><span>Телефон</span><b class="ph">+7 (···) ···-··-··</b></span></a>
-        <a href="#book"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></i><span><span>Почта</span><b class="ph">адрес почты</b></span></a>
+        <!-- контакты — из её видео-приглашения («Информация для связи»), 29.11 -->
+        <a href="tel:+79818214609"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg></i><span><span>Телефон</span><b>+7&nbsp;981&nbsp;821-46-09</b></span></a>
+        <a href="mailto:gmozherova@yandex.ru"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></i><span><span>Почта</span><b>gmozherova@yandex.ru</b></span></a>
         <a href="https://vk.com/id475024777"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.8 17.5C6.6 17.5 3.1 13.3 3 6.5h3.1c.1 5 2.3 7.1 4 7.5V6.5h2.9v4.3c1.7-.2 3.5-2.2 4.1-4.3H20c-.5 2.7-2.5 4.7-3.9 5.5 1.4.7 3.7 2.4 4.5 5.5h-3.2c-.7-2.1-2.4-3.8-4.4-4v4h-.2z"/></svg></i><span><span>ВКонтакте</span><b>vk.com/id475024777</b></span></a>
-        <a href="#book"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.2A8.5 8.5 0 1 0 12 3.5z"/><path d="M8.5 14.5V9.5l3.5 3 3.5-3v5"/></svg></i><span><span>MAX</span><b class="ph">номер в MAX</b></span></a>
       </div>
-      <span class="sign">Одним словом, с Любовью!</span>
     </div>
     <form class="form rv" action="#sent" method="get">
       <h3>Заявка на экскурсию</h3>
       <p>Ответ придёт в тот же день.</p>
       <label>Экскурсия<select name="tour">
+        <option>Пушкинский Петербург</option>
         <option>«Давно стихами говорит Нева…»</option>
         <option>Серебряный век глазами Карла Буллы</option>
         <option>Литературный бриллиант на Невском</option>
         <option>Тургеневский Петербург</option>
-        <option>Сообщить о новых экскурсиях</option>
       </select></label>
       <div class="two">
         <label>Удобная дата<input type="text" name="date" placeholder="например, 14 декабря"></label>
@@ -662,11 +733,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
+    <!-- 29.11, её просьба: «несколько слов от автора сайта… Для чего и почему создан сайт» -->
+    <div class="author" id="author">
+      <h3>От автора сайта</h3>
+      <div>
+        <p>Галина Николаевна&nbsp;— мой учитель литературы. Я сделал этот сайт, чтобы о&nbsp;её авторских экскурсиях узнало больше людей: здесь можно прочитать о&nbsp;маршрутах, посмотреть фотографии и&nbsp;записаться на&nbsp;прогулку. Рассказы об&nbsp;экскурсиях и&nbsp;«Красной дорожке» Галина Николаевна написала сама, остальное&nbsp;— мои слова о&nbsp;ней.</p>
+        <span class="sign">Матвей Корепин</span><small>ученик Галины Николаевны</small>
+      </div>
+    </div>
     <span>Галина Николаевна Можерова, литературные экскурсии по Санкт-Петербургу</span>
     <span>Аттестованный экскурсовод, реестр № Т027-0136778</span>
   </div>
 </footer>
 
+<div class="sheet" id="t5" role="dialog" aria-label="Пушкинский Петербург">
+  <a class="bg" href="#tours" aria-label="Закрыть"></a>
+  <div class="panel">
+    <a class="x" href="#tours" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+    <div class="gal"><img src="assets/img/t5-g0.webp" alt="" loading="lazy"><img src="assets/img/t5-g1.webp" alt="" loading="lazy"><img src="assets/img/t5-g2.webp" alt="" loading="lazy"><img src="assets/img/t5-g3.webp" alt="" loading="lazy"><img src="assets/img/t5-g4.webp" alt="" loading="lazy"><img src="assets/img/t5-g5.webp" alt="" loading="lazy"></div>
+    <div class="in">
+      <div class="txt">
+        <h2>Пушкинский Петербург</h2>
+        <p class="lede2">«Слегка за шалости бранил и в Летний сад гулять водил»</p>
+        <p>Пройдём по местам, связанным с Пушкиным и его героями. Летний сад, где гулял маленький Евгений Онегин. Дом, где жил художник В. И. Гау, создавший несколько портретов Н. Н. Пушкиной (Ланской). И памятники поэту.</p>
+        <h4>Где побываем</h4><ol class="route"><li>Летний сад</li><li>Дом, где жил художник В. И. Гау</li><li>Памятники А. С. Пушкину</li></ol>
+        
+      </div>
+      <aside class="aside">
+        <div class="price"><b>По запросу</b><span>цену назовёт Галина Николаевна</span></div>
+        <dl><div><dt>Формат</dt><dd>Мини-группа</dd></div><div><dt>Когда</dt><dd>Без расписания: вы выбираете дату, время — по договорённости</dd></div><div><dt>Стоимость</dt><dd>Галина Николаевна назовёт при записи</dd></div></dl>
+        <a class="btn btn-ink" href="#book">Записаться на экскурсию</a>
+      </aside>
+    </div>
+  </div>
+</div>
 <div class="sheet" id="t1" role="dialog" aria-label="«Давно стихами говорит Нева, страницей Гоголя ложится Невский…»">
   <a class="bg" href="#tours" aria-label="Закрыть"></a>
   <div class="panel">
@@ -692,7 +792,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <a class="bg" href="#tours" aria-label="Закрыть"></a>
   <div class="panel">
     <a class="x" href="#tours" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
-    <div class="gal"><img src="assets/img/t2-g0.webp" alt="" loading="lazy"><img src="assets/img/t2-g1.webp" alt="" loading="lazy"><img src="assets/img/t2-g2.webp" alt="" loading="lazy"><img src="assets/img/t2-g3.webp" alt="" loading="lazy"><img src="assets/img/t2-g4.webp" alt="" loading="lazy"><img src="assets/img/t2-g5.webp" alt="" loading="lazy"><img src="assets/img/t2-g6.webp" alt="" loading="lazy"></div>
+    <div class="gal"><img src="assets/img/t2-g0.webp" alt="" loading="lazy"><img src="assets/img/t2-g1.webp" alt="" loading="lazy"><img src="assets/img/t2-g2.webp" alt="" loading="lazy"><img src="assets/img/t2-g3.webp" alt="" loading="lazy"><img src="assets/img/t2-g4.webp" alt="" loading="lazy"><img src="assets/img/t2-g5.webp" alt="" loading="lazy"><img src="assets/img/t2-g6.webp" alt="" loading="lazy"><img src="assets/img/t2-g7.webp" alt="" loading="lazy"></div>
     <div class="in">
       <div class="txt">
         <h2>Серебряный век глазами Карла Буллы, его сыновей и Моисея Наппельбаума</h2>
@@ -748,46 +848,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <dl><div><dt>Встреча</dt><dd>Площадь Островского, у памятника Екатерине, метро «Гостиный двор»</dd></div><div><dt>Мини-группа</dt><dd>2–5 человек</dd></div><div><dt>Вход в особняк</dt><dd>350 ₽, льготный 200 ₽</dd></div><div><dt>Смотровая площадка</dt><dd>Оплачивается отдельно, есть льготы. 5-й этаж, лифта нет</dd></div><div><dt>Когда</dt><dd>Без расписания: вы выбираете дату, время — по договорённости</dd></div></dl>
         <a class="btn btn-ink" href="#book">Записаться на экскурсию</a>
       </aside>
-    </div>
-  </div>
-</div>
-<div class="sheet" id="a1" role="dialog" aria-label="О традиции чаепития в русской литературе">
-  <a class="bg" href="#album" aria-label="Закрыть"></a>
-  <div class="panel">
-    <a class="x" href="#album" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
-    <div class="story">
-      <figure><div class="imgw"><img src="assets/img/a-chai.webp" alt=""></div><figcaption style="font:italic 400 14.5px/1.4 var(--display);color:var(--ink-3);margin-top:12px">«Чай и классики»</figcaption></figure>
-      <div><h2>О традиции чаепития в русской литературе</h2><p>Чехов, Маяковский, Горький, Толстой, Гоголь, Достоевский и Тургенев за одним столом: блины, пирог, печенье и чай в подстаканниках.</p><p>Экскурсия в фотосалоне Буллы для мини-группы заканчивается рассказом о том, как проходили съёмки Л. Н. Толстого в Ясной Поляне. Вы узнаете о традиции чаепития в семье писателя и насладитесь чашечкой душистого чая.</p><a class="btn btn-ink" href="#t2">Экскурсия «Серебряный век глазами Буллы»</a></div>
-    </div>
-  </div>
-</div>
-<div class="sheet" id="a2" role="dialog" aria-label="Серебряный век в лицах">
-  <a class="bg" href="#album" aria-label="Закрыть"></a>
-  <div class="panel">
-    <a class="x" href="#album" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
-    <div class="story">
-      <figure><div class="imgw"><img src="assets/img/a-mayak.webp" alt=""></div><figcaption style="font:italic 400 14.5px/1.4 var(--display);color:var(--ink-3);margin-top:12px">В. Маяковский. Фото: Виктор Булла</figcaption></figure>
-      <div><h2>Серебряный век в лицах</h2><blockquote>В фотоизображении важнее всего человеческое лицо. И в этом лице самое дорогое — правдивость переживаний, черт характера.</blockquote><p>Рассматривая портреты Ф. Шаляпина, В. Комиссаржевской, Л. Толстого, А. Куприна, В. Маяковского, мы приоткрываем мир прошлого. А глядя на фотографии А. М. Горького, понимаем, как важно для характеристики человека изображение рук.</p><p>Продолжая рассматривать снимки, мы делаем «открытие»: фотограф нашёл способ передать движение в связи с характером портретируемого.</p><a class="btn btn-ink" href="#t2">Экскурсия «Серебряный век глазами Буллы»</a></div>
-    </div>
-  </div>
-</div>
-<div class="sheet" id="a3" role="dialog" aria-label="Полина Виардо">
-  <a class="bg" href="#album" aria-label="Закрыть"></a>
-  <div class="panel">
-    <a class="x" href="#album" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
-    <div class="story">
-      <figure><div class="imgw"><img src="assets/img/a-viardo.webp" alt=""></div><figcaption style="font:italic 400 14.5px/1.4 var(--display);color:var(--ink-3);margin-top:12px">П. Соколов. Портрет Полины Виардо</figcaption></figure>
-      <div><h2>Полина Виардо</h2><p>Гуляя по Невскому проспекту, заглянем в старинный особняк, в котором И. С. Тургенев не только поддался всеобщему увлечению искусством Полины Виардо, европейской знаменитости, но и попал под огромное обаяние её личности.</p><p>Это история о страстной любви длиною в жизнь и о том, как русская литература покорила мир.</p><a class="btn btn-ink" href="#t4">Экскурсия «Тургеневский Петербург»</a></div>
-    </div>
-  </div>
-</div>
-<div class="sheet" id="a4" role="dialog" aria-label="Как Европа чтит Тургенева">
-  <a class="bg" href="#album" aria-label="Закрыть"></a>
-  <div class="panel">
-    <a class="x" href="#album" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
-    <div class="story">
-      <figure><div class="imgw"><img src="assets/img/a-baden.webp" alt=""></div><figcaption style="font:italic 400 14.5px/1.4 var(--display);color:var(--ink-3);margin-top:12px">Интервью с Ренате Эфферн, председателем Тургеневского общества. Германия, Баден-Баден</figcaption></figure>
-      <div><h2>Как Европа чтит Тургенева</h2><p>«Как участник юбилейных торжеств в Баден-Бадене, я поделюсь впечатлениями о том, как Европа чтит память русского гения».</p><p>Галина Николаевна побывала в местах, где Тургенев прожил несколько лет рядом с семьёй Виардо, и поговорила с председателем Тургеневского общества.</p><a class="btn btn-ink" href="#t4">Экскурсия «Тургеневский Петербург»</a></div>
     </div>
   </div>
 </div>
