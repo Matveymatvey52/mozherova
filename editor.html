@@ -1,0 +1,81 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Редактор · Галина Можерова</title>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+*{box-sizing:border-box}body{background:#faf6ef;color:#2a1d1e;font:16px/1.55 'Golos Text',sans-serif;margin:0}
+main{max-width:780px;margin:36px auto;padding:0 20px 72px}h1,h2{font:400 clamp(28px,5vw,42px)/1.16 'Noto Serif Display',Georgia}h2{font-size:25px}
+a{color:#611d26}form,article{background:#fffdf9;border-radius:16px;padding:clamp(16px,4vw,32px);margin:20px 0;border:1px solid #ddcdb6}
+label{display:block;margin:0 0 16px}input,textarea,select{font:inherit;width:100%;background:white;border:1px solid #cbbfae;border-radius:8px;margin-top:5px;padding:12px;color:inherit}
+button,.link{font:inherit;border-radius:24px;padding:10px 20px;cursor:pointer;color:white;background:#40151a;border:none;text-decoration:none;display:inline-block;margin:5px 4px 5px 0}
+button:disabled{opacity:.4;cursor:default}.minor{background:#ecdfd0;color:#40151a}img{width:23%;vertical-align:top;margin:1%;border-radius:6px}
+p{white-space:pre-wrap;overflow-wrap:anywhere}h2{overflow-wrap:anywhere}#status{font-weight:500;color:#712632}input[type=checkbox]{width:auto;margin-right:8px}
+</style>
+<main><a href="./">← К сайту</a><h1>Новости и отзывы</h1>
+<p>Здесь можно подготовить публикацию. Изменения появятся на сайте после загрузки файла через GitHub владельцем или редактором с правом записи.</p>
+<form id="entry"><fieldset disabled style="border:0;padding:0;min-width:0">
+<label>Раздел<select id="kind"><option value="news">Новости из музея</option><option value="review">Отзывы</option></select></label>
+<label><span id="prompt">Заголовок новости</span><input id="heading" required maxlength="140"></label>
+<label id="day">Дата события<input id="date" type="date" required></label>
+<label>Текст<textarea id="copy" rows="7" required maxlength="5000"></textarea></label>
+<label id="pictures">До четырёх фотографий<input type="file" multiple accept="image/jpeg,image/png,image/webp" id="images"></label>
+<label><input type="checkbox" required id="consent">У меня есть разрешение на публикацию текста и фотографий.</label>
+<button id="save">Добавить в подборку</button><button type="button" class="minor" id="resetEntry">Очистить форму</button>
+</fieldset></form>
+<div id="status" role="status">Загрузка публикаций…</div><section id="preview"></section>
+<h2>Публикация</h2>
+<p>Скачайте обновлённый файл. В нём все записи, добавленные через редактор. Отправьте его владельцу сайта или сами загрузите в основную ветку на GitHub с именем journal.json. Проверьте имя файла и подтвердите изменение кнопкой Commit changes.</p>
+<button id="export" disabled>Скачать journal.json</button><a class="link minor" href="https://github.com/Matveymatvey52/mozherova/upload/main" target="_blank" rel="noopener">Загрузить на GitHub</a>
+<p>Перед публикацией убедитесь, что на сайте нет более свежих записей. Не добавляйте телефоны, адреса и другую личную информацию. Файл будет открытым.</p>
+</main>
+<script>
+const $=s=>document.getElementById(s), statusMsg=s=>$('status').textContent=s;
+let items=[],edit=-1,original,dirty=false;
+function mode(){
+ const r=$('kind').value==='review';
+ $('prompt').textContent=r?'Подпись автора отзыва':'Заголовок новости';
+ $('day').hidden=$('pictures').hidden=r;$('date').required=!r;
+}
+$('kind').onchange=mode;
+function clearForm(){edit=-1;$('entry').reset();$('date').value=new Date().toLocaleDateString('sv-SE');$('save').textContent='Добавить в подборку';mode()}
+$('resetEntry').onclick=clearForm;
+function render(){
+ $('preview').replaceChildren();
+ items.forEach((o,i)=>{
+ const a=document.createElement('article');
+ const add=(tag,s)=>{const el=document.createElement(tag);el.textContent=s;a.append(el);return el};
+ add('small',o.kind==='review'?'Отзыв':o.date);add('h2',o.title);add('p',o.body);
+ for(const pic of o.images){const im=add('img','');im.src=pic;im.alt=o.title}
+ add('div','');
+ add('button','Изменить').onclick=()=>{clearForm();edit=i;$('kind').value=o.kind;mode();$('date').value=o.date;$('heading').value=o.title;$('copy').value=o.body;$('save').textContent='Сохранить изменения';$('heading').focus();statusMsg('Если не выбрать новые фотографии, останутся прежние.')};
+ const del=add('button','Убрать из подборки');del.className='minor';
+ del.onclick=()=>{if(confirm('Убрать запись из файла?')){items.splice(i,1);clearForm();dirty=true;render()}};
+ $('preview').append(a)});
+ $('export').disabled=false;statusMsg('Записей в подборке — '+items.length+(dirty?'. Изменения пока только в этом окне.':'.'));
+}
+async function resize(f){
+ if(f.size>20000000)throw Error('Размер каждого фото должен быть меньше 20 МБ.');
+ const img=await createImageBitmap(f);const ratio=Math.min(1,1280/Math.max(img.width,img.height)), c=document.createElement('canvas');
+ c.width=Math.round(img.width*ratio);c.height=Math.round(img.height*ratio);c.getContext('2d').drawImage(img,0,0,c.width,c.height);img.close();return c.toDataURL('image/jpeg',.81)
+}
+$('entry').onsubmit=async e=>{
+ e.preventDefault();const title=$('heading').value.trim(),body=$('copy').value.trim(),kind=$('kind').value;
+ if(!title||!body)return statusMsg('Заполните заголовок или подпись и текст.');
+ const files=kind==='news'?[...$('images').files]:[];
+ if(files.length>4)return statusMsg('Выберите до четырёх фотографий.');
+ $('save').disabled=true;
+ try{
+ const images=files.length?await Promise.all(files.map(resize)):kind==='news'&&edit>=0?items[edit].images:[];
+ const item={kind,title,body,date:kind==='news'?$('date').value:'',images};
+ if(edit<0)items.unshift(item);else items[edit]=item;
+ dirty=true;clearForm();render();$('preview').scrollIntoView();
+ }catch{statusMsg('Проверьте фотографии. Подойдут JPEG, PNG или WebP до 20 МБ.')}finally{$('save').disabled=false}
+};
+async function read(){const r=await fetch('journal.json',{cache:'no-store'});if(!r.ok)throw Error();return r.text()}
+$('export').onclick=async()=>{
+ try{if(original!==await read())return statusMsg('На сайте появились изменения. Сохраните свои тексты отдельно и обновите страницу.')}catch{return statusMsg('Нет связи с сайтом. Повторите попытку.')}
+ const file=new Blob([JSON.stringify(items)],{type:'application/json'});
+ if(file.size>23000000)return statusMsg('Файл слишком большой. Уменьшите фотографии.');
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='journal.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+ statusMsg('Файл подготовлен. Для публикации загрузите его на GitHub.');
+};
+read().then(t=>{original=t;items=JSON.parse(t);if(!Array.isArray(items))throw Error();clearForm();render();document.querySelector('fieldset').disabled=false}).catch(()=>statusMsg('Не удалось получить записи с сайта. Обновите страницу.'));
+</script></html>
