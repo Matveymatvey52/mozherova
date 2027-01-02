@@ -13,11 +13,42 @@
 <link rel="stylesheet" href="site.css?v=64cd6520bb">
 <script>
 (function(){
- const routes={"#letter": "about.html", "#red": "red-carpet.html", "#news": "news.html", "#reviews": "reviews.html", "#recommend": "recommend.html", "#t5": "pushkin.html", "#t1": "neva.html", "#t2": "silver-age.html", "#t3": "nevsky.html", "#t4": "turgenev.html"};
+ const routes={"#t5": "pushkin.html", "#t1": "neva.html", "#t2": "silver-age.html", "#t3": "nevsky.html", "#t4": "turgenev.html"};
  function forward(){const url=routes[location.hash];if(url)location.replace(url)}
  forward();window.addEventListener('hashchange',forward);
 })();
-</script></head>
+</script><style>
+#chapters{position:relative;padding:14px 0 0}
+.chapters-nav{display:flex;justify-content:center;gap:10px;padding-bottom:24px}
+.chapters-nav a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px clamp(14px,1.7vw,26px);font:500 clamp(15px,1.3vw,17px)/1.22 var(--text);color:var(--wine);border-radius:36px;border:1px solid #c9a46299;background:#fffaf498;text-align:center;transition:background .18s,color .18s}
+.chapters-nav a:hover{background:#f2e4cd}
+.chapters-nav a[aria-selected=true],.chapters-nav:not([role]) a:first-child{background:var(--wine);color:var(--paper);border-color:var(--wine);box-shadow:0 7px 14px -10px var(--wine)}
+#chapters [data-chapter][hidden]{display:none}
+#chapters .letter-sec{padding:42px 0 66px}
+#chapters .red{padding-top:0;padding-bottom:0}
+#chapters .red .cap{display:none}
+#chapters .ribbon{top:0;height:52px}
+#chapters .red .wrap.kd-main{padding-top:56px}
+#chapters #news,#chapters #reviews,#chapters #recommend{padding-top:24px}
+#chapters + #tours{padding-top:44px}
+@media(max-width:980px){
+ .chapters-nav{display:grid;grid-template-columns:2fr 3fr;gap:9px;max-width:560px;padding-bottom:18px}
+ .chapters-nav a{min-height:44px;font-size:15px;padding:8px 6px}
+ #tab-news{grid-column:1/-1}
+}
+@media(max-width:760px){
+ #chapters{padding-top:8px}
+ #chapters .letter-sec{padding:10px 0 42px}
+ #chapters .letter-grid{gap:34px}
+ #chapters .snap{width:min(65%,255px)}
+ #chapters .letter-sec .rose{top:182px}
+ #chapters + #tours{padding-top:30px}
+ #chapters .red .wrap.kd-main{padding-top:32px}
+ #chapters .ribbon{height:30px}
+}
+@media(max-width:365px){.chapters-nav a{font-size:14px}}
+</style>
+</head>
 <body class="home">
 <header class="top"><div class="wrap">
     <a class="logo" href="./" aria-label="Галина Можерова, на главную">
@@ -55,6 +86,129 @@
   <svg class="skyline" viewBox="0 44 1600 212" preserveAspectRatio="xMidYMax slice" aria-hidden="true" fill="none"><path pathLength="1" style="animation-delay:0.15s" d="M0 244 H71" class="w"/><path pathLength="1" style="animation-delay:0.31s" d="M161 244 H210" class="w"/><path pathLength="1" style="animation-delay:0.42s" d="M265 244 H301" class="w"/><path pathLength="1" style="animation-delay:0.48s" d="M335 244 H433" class="w"/><path pathLength="1" style="animation-delay:0.62s" d="M469 244 H545" class="w"/><path pathLength="1" style="animation-delay:0.76s" d="M612 244 H649" class="w"/><path pathLength="1" style="animation-delay:0.89s" d="M737 244 H831" class="w"/><path pathLength="1" style="animation-delay:1.02s" d="M874 244 H908" class="w"/><path pathLength="1" style="animation-delay:1.09s" d="M943 244 H1028" class="w"/><path pathLength="1" style="animation-delay:1.23s" d="M1084 244 H1122" class="w"/><path pathLength="1" style="animation-delay:1.32s" d="M1167 244 H1208" class="w"/><path pathLength="1" style="animation-delay:1.42s" d="M1273 244 H1357" class="w"/><path pathLength="1" style="animation-delay:1.54s" d="M1390 244 H1492" class="w"/><path pathLength="1" style="animation-delay:1.68s" d="M1529 244 H1587" class="w"/><path pathLength="1" style="animation-delay:0.15s" d="M0 252 H110" class="w"/><path pathLength="1" style="animation-delay:0.33s" d="M177 252 H214" class="w"/><path pathLength="1" style="animation-delay:0.43s" d="M280 252 H384" class="w"/><path pathLength="1" style="animation-delay:0.59s" d="M439 252 H475" class="w"/><path pathLength="1" style="animation-delay:0.67s" d="M519 252 H554" class="w"/><path pathLength="1" style="animation-delay:0.77s" d="M619 252 H666" class="w"/><path pathLength="1" style="animation-delay:0.86s" d="M714 252 H797" class="w"/><path pathLength="1" style="animation-delay:0.99s" d="M836 252 H935" class="w"/><path pathLength="1" style="animation-delay:1.12s" d="M972 252 H1075" class="w"/><path pathLength="1" style="animation-delay:1.27s" d="M1124 252 H1225" class="w"/><path pathLength="1" style="animation-delay:1.46s" d="M1307 252 H1360" class="w"/><path pathLength="1" style="animation-delay:1.55s" d="M1396 252 H1500" class="w"/><path pathLength="1" style="animation-delay:1.72s" d="M1566 252 H1620" class="w"/><path pathLength="1" style="animation-delay:0.15s" d="M0 232 H1600"/><path pathLength="1" style="animation-delay:0.24s" d="M90 232 V190 H262 V232"/><path pathLength="1" style="animation-delay:0.25s" d="M104.0 228 V196 M120.0 228 V196 M136.0 228 V196 M152.0 228 V196 M168.0 228 V196 M184.0 228 V196 M200.0 228 V196 M216.0 228 V196 M232.0 228 V196 M248.0 228 V196"/><path pathLength="1" style="animation-delay:0.30s" d="M150 190 V160 H200 V190"/><path pathLength="1" style="animation-delay:0.31s" d="M158 160 V136 H192 V160"/><path pathLength="1" style="animation-delay:0.32s" d="M165 136 V118 H185 V136"/><path pathLength="1" style="animation-delay:0.32s" d="M165 118 Q175 102 185 118"/><path pathLength="1" style="animation-delay:0.32s" d="M173 110 L175 60 L177 110"/><path pathLength="1" style="animation-delay:0.33s" d="M175 60 V52 M171 56 H179 M175 52 L180 49"/><path pathLength="1" style="animation-delay:0.37s" d="M222 190 V176 H246 V190"/><path pathLength="1" style="animation-delay:0.37s" d="M222 176 Q234 160 246 176"/><path pathLength="1" style="animation-delay:0.38s" d="M234 165 V155 M230 159 H238"/><path pathLength="1" style="animation-delay:0.45s" d="M300 214 H590"/><path pathLength="1" style="animation-delay:0.46s" d="M310 232 Q345.0 206 380 232"/><path pathLength="1" style="animation-delay:0.53s" d="M380 232 Q415.0 206 450 232"/><path pathLength="1" style="animation-delay:0.60s" d="M450 232 Q485.0 206 520 232"/><path pathLength="1" style="animation-delay:0.67s" d="M520 232 Q552.5 206 585 232"/><path pathLength="1" style="animation-delay:0.48s" d="M330 214 V202 M327 202 H333"/><path pathLength="1" style="animation-delay:0.55s" d="M400 214 V202 M397 202 H403"/><path pathLength="1" style="animation-delay:0.62s" d="M470 214 V202 M467 202 H473"/><path pathLength="1" style="animation-delay:0.69s" d="M540 214 V202 M537 202 H543"/><path pathLength="1" style="animation-delay:0.76s" d="M610 232 V194 H700 V178 H780 V194 H870 V232"/><path pathLength="1" style="animation-delay:0.77s" d="M622 224 V204 M622 204 H630 V224 M638 224 V204 M638 204 H646 V224 M654 224 V204 M654 204 H662 V224 M670 224 V204 M670 204 H678 V224 M686 224 V204 M686 204 H694 V224"/><path pathLength="1" style="animation-delay:0.94s" d="M790 224 V204 M790 204 H798 V224 M806 224 V204 M806 204 H814 V224 M822 224 V204 M822 204 H830 V224 M838 224 V204 M838 204 H846 V224 M854 224 V204 M854 204 H862 V224"/><path pathLength="1" style="animation-delay:0.86s" d="M708 178 V148 H772 V178"/><path pathLength="1" style="animation-delay:0.86s" d="M714.0 176 V152 M722.7 176 V152 M731.3 176 V152 M740.0 176 V152 M748.7 176 V152 M757.3 176 V152 M766.0 176 V152"/><path pathLength="1" style="animation-delay:0.87s" d="M716 148 V128 H764 V148"/><path pathLength="1" style="animation-delay:0.87s" d="M720 128 Q740 104 760 128"/><path pathLength="1" style="animation-delay:0.89s" d="M738 112 L740 64 L742 112"/><path pathLength="1" style="animation-delay:0.88s" d="M733 64 H747 M735 64 L737 58 H743 L745 64 M740 58 V51"/><path pathLength="1" style="animation-delay:1.04s" d="M890 232 V184 H1060 V232"/><path pathLength="1" style="animation-delay:1.06s" d="M906 184 L975 166 L1044 184"/><path pathLength="1" style="animation-delay:1.06s" d="M914.0 228 V190 M927.6 228 V190 M941.1 228 V190 M954.7 228 V190 M968.2 228 V190 M981.8 228 V190 M995.3 228 V190 M1008.9 228 V190 M1022.4 228 V190 M1036.0 228 V190"/><path pathLength="1" style="animation-delay:1.08s" d="M928 166 V134 H1022 V166"/><path pathLength="1" style="animation-delay:1.09s" d="M936.0 164 V138 M945.8 164 V138 M955.5 164 V138 M965.2 164 V138 M975.0 164 V138 M984.8 164 V138 M994.5 164 V138 M1004.2 164 V138 M1014.0 164 V138"/><path pathLength="1" style="animation-delay:1.07s" d="M924 134 Q975 66 1026 134"/><path pathLength="1" style="animation-delay:1.11s" d="M963 96 V80 H987 V96"/><path pathLength="1" style="animation-delay:1.11s" d="M963 80 Q975 66 987 80"/><path pathLength="1" style="animation-delay:1.12s" d="M975 70 V56 M971 60 H979"/><path pathLength="1" style="animation-delay:1.04s" d="M894 184 V168 H912 V184"/><path pathLength="1" style="animation-delay:1.04s" d="M894 168 Q903 156 912 168"/><path pathLength="1" style="animation-delay:1.19s" d="M1038 184 V168 H1056 V184"/><path pathLength="1" style="animation-delay:1.19s" d="M1038 168 Q1047 156 1056 168"/><path pathLength="1" style="animation-delay:1.27s" d="M1120 232 V182 H1250 V232"/><path pathLength="1" style="animation-delay:1.32s" d="M1168 182 V150 L1185 98 L1202 150 V182"/><path pathLength="1" style="animation-delay:1.33s" d="M1178 98 C1178 88.9 1183.95 86.1 1185 79.8 C1186.05 86.1 1192 88.9 1192 98"/><path pathLength="1" style="animation-delay:1.33s" d="M1185 80 V70 M1181 74 H1189"/><path pathLength="1" style="animation-delay:1.27s" d="M1125 182 V168 M1143 182 V168"/><path pathLength="1" style="animation-delay:1.27s" d="M1125 168 C1125 156.3 1132.65 152.7 1134 144.6 C1135.35 152.7 1143 156.3 1143 168"/><path pathLength="1" style="animation-delay:1.28s" d="M1134 144.6 V135.6 M1130 139.6 H1138"/><path pathLength="1" style="animation-delay:1.38s" d="M1227 182 V168 M1245 182 V168"/><path pathLength="1" style="animation-delay:1.38s" d="M1227 168 C1227 156.3 1234.65 152.7 1236 144.6 C1237.35 152.7 1245 156.3 1245 168"/><path pathLength="1" style="animation-delay:1.39s" d="M1236 144.6 V135.6 M1232 139.6 H1240"/><path pathLength="1" style="animation-delay:1.29s" d="M1142 150 V136 M1158 150 V136"/><path pathLength="1" style="animation-delay:1.29s" d="M1142 136 C1142 125.6 1148.8 122.4 1150 115.2 C1151.2 122.4 1158 125.6 1158 136"/><path pathLength="1" style="animation-delay:1.30s" d="M1150 115.2 V106.2 M1146 110.2 H1154"/><path pathLength="1" style="animation-delay:1.36s" d="M1212 150 V136 M1228 150 V136"/><path pathLength="1" style="animation-delay:1.36s" d="M1212 136 C1212 125.6 1218.8 122.4 1220 115.2 C1221.2 122.4 1228 125.6 1228 136"/><path pathLength="1" style="animation-delay:1.37s" d="M1220 115.2 V106.2 M1216 110.2 H1224"/><path pathLength="1" style="animation-delay:1.28s" d="M1130 226 V206 Q1136 198 1142 206 V226 M1158 226 V206 Q1164 198 1170 206 V226 M1200 226 V206 Q1206 198 1212 206 V226 M1226 226 V206 Q1232 198 1238 206 V226"/><path pathLength="1" style="animation-delay:1.45s" d="M1300 232 V204 Q1410 182 1520 204 V232"/><path pathLength="1" style="animation-delay:1.46s" d="M1312.0 228 V204 M1326.0 228 V204 M1340.0 228 V204 M1354.0 228 V204 M1368.0 228 V204 M1382.0 228 V204 M1396.0 228 V204 M1410.0 228 V204 M1424.0 228 V204 M1438.0 228 V204 M1452.0 228 V204 M1466.0 228 V204 M1480.0 228 V204 M1494.0 228 V204 M1508.0 228 V204"/><path pathLength="1" style="animation-delay:1.54s" d="M1388 196 V170 H1432 V196"/><path pathLength="1" style="animation-delay:1.54s" d="M1394.0 194 V174 M1402.0 194 V174 M1410.0 194 V174 M1418.0 194 V174 M1426.0 194 V174"/><path pathLength="1" style="animation-delay:1.53s" d="M1384 170 Q1410 138 1436 170"/><path pathLength="1" style="animation-delay:1.56s" d="M1410 146 V134 M1406 138 H1414"/></svg>
   <div class="curve"></div>
 </section>
+<div id="chapters" class="inside">
+<nav class="wrap chapters-nav" aria-label="Разделы о Галине Николаевне">
+<a id="tab-letter" data-key="letter" href="about.html">О себе</a>
+<a id="tab-red" data-key="red" href="red-carpet.html">Красная дорожка</a>
+<a id="tab-news" data-key="news" href="news.html">Новости музея Карла Буллы</a>
+<a id="tab-reviews" data-key="reviews" href="reviews.html">Отзывы</a>
+<a id="tab-recommend" data-key="recommend" href="recommend.html">Рекомендую</a>
+</nav>
+<section data-chapter="letter" id="letter" aria-label="О себе">
+<div class="sec letter-sec">
+  <img class="manu" src="assets/img/manuscript.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="letter-grid">
+      <figure class="snap rv">
+        <img src="assets/img/letter.webp" alt="Галина Николаевна на веранде" loading="lazy" width="1000" height="1250">
+        <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+        <figcaption>Галина Николаевна</figcaption>
+      </figure>
+      <div class="rv">
+        <h2 class="h2">О себе</h2>
+        <article class="sheet-l">
+          <div class="stamp" aria-hidden="true">
+            <div class="perf"><img src="assets/img/stamp.webp" alt="" loading="lazy"></div>
+            <svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="44" stroke="currentColor" stroke-width="1.6"/><circle cx="60" cy="60" r="31" stroke="currentColor" stroke-width="1"/><path id="pm" d="M60 22a38 38 0 1 1 0 76a38 38 0 1 1 0-76" fill="none"/><text font-family="Noto Serif Display, serif" font-size="10.5" letter-spacing="2" fill="currentColor"><textPath href="#pm">САНКТЪ-ПЕТЕРБУРГЪ · С ЛЮБОВЬЮ ·</textPath></text><text x="60" y="65" text-anchor="middle" font-family="Noto Serif Display, serif" font-size="15" fill="currentColor">1703</text></svg>
+          </div>
+          <p>Я филолог, влюблённый в&nbsp;её Величество&nbsp;— Классическую литературу! Вела уроки литературы в одном из престижных учебных заведений Санкт-Петербурга. Пройдя профессиональную переподготовку, разработала авторские литературные экскурсии, на которые приглашаю вас, уважаемые жители и гости Санкт-Петербурга.</p>
+          <span class="who">Галина Николаевна Можерова</span>
+          <a class="more-red" href="red-carpet.html">Моя премия «Красная дорожка» →</a>
+        </article>
+      </div>
+    </div>
+  </div>
+  <img class="rose" src="assets/img/rose.webp" alt="" loading="lazy">
+  <img class="engr" src="assets/img/engr-neva.webp" alt="" loading="lazy">
+</div>
+</section>
+<section hidden data-chapter="red" class="sec red" id="red">
+  <div class="cap"></div>
+  <i class="ribbon" aria-hidden="true"></i>
+  <!-- 29.11: текст — её документ «К Д идея»; все фото — из «Литературного кафе Вольфа и Беранже» -->
+  <div class="wrap kd-main">
+    <div class="rv">
+      <h2 class="h2">«Красная дорожка»</h2>
+      <p class="big">«Люблю всех моих учеников! Но особенно мне интересны те ребята, у которых на моих уроках сияют глаза!»</p>
+      <p>А раз горят глаза, значит, мальчики думают! Сопереживают! Спорят! Вот для них лет десять тому назад я учредила литературную премию «Красная дорожка». Создала в&nbsp;знак благодарности тем ребятам, с&nbsp;кем мне было приятно общаться не только на уроках, но и на встречах в&nbsp;литературном клубе «Зелёная лампа», совместных экскурсиях, при подготовке к&nbsp;творческим конкурсам. Итоги подводим один раз в&nbsp;год.</p>
+      <input type="checkbox" id="kd-more" class="more-t"><label for="kd-more" class="more-lbl">Читать дальше</label>
+      <div class="rest">
+        <p>Когда-то шествовать по красному ковру могли только Боги! На нашу «Красную дорожку» приглашаются талантливые нахимовцы, которых объединяет любовь к&nbsp;русскому языку и&nbsp;великой русской литературе, именуемой Классикой.</p>
+        <p>Выбор пал на красный цвет не случайно. Красный цвет со времён Древнего Рима считается символом творчества и&nbsp;вдохновения!</p>
+        <p class="kd-last">Обладателем премии «Красная дорожка» может стать каждый. Нужно только захотеть!</p>
+        <span class="sign">Галина Николаевна</span>
+      </div>
+    </div>
+    <div class="album3 rv">
+      <figure class="f1"><img data-photo="assets/img/kd-1.webp" alt="Нахимовцы за столом в «Литературном кафе Вольфа и Беранже»" loading="lazy"><figcaption>Церемония в&nbsp;кафе</figcaption></figure>
+      <figure class="f2"><img data-photo="assets/img/kd-2.webp" alt="Галина Николаевна вручает диплом «Красной дорожки»" loading="lazy"><figcaption>Вручение диплома</figcaption></figure>
+      <figure class="f3"><img data-photo="assets/img/kd-3.webp" alt="Галина Николаевна с учениками за чаем в «Литературном кафе»" loading="lazy"><figcaption>За чаем</figcaption></figure>
+    </div>
+  </div>
+  <div class="wrap kd-row rv">
+    <p class="kd-note">Неоднократно церемония награждения была проведена в&nbsp;«Литературном кафе Вольфа и&nbsp;Беранже» на&nbsp;Невском проспекте.</p>
+    <div class="kd-pics">
+      <figure class="letter"><img data-photo="assets/img/kd-5.webp" alt="Благодарственное письмо Галины Николаевны сотрудникам «Литературного кафе»" loading="lazy"><figcaption>Благодарственное письмо</figcaption></figure>
+    </div>
+  </div>
+  <div class="curve"></div>
+</section>
+<section hidden data-chapter="news" class="sec" id="news">
+  <div class="wrap">
+    <h2 class="h2">Новости из музея Карла Буллы</h2>
+    <div id="new-stories"></div>
+    <article class="story">
+      <div>
+        <time datetime="2026-12-18">18 декабря 2026</time>
+        <h3>«Ангелочек» Леонида Андреева</h3>
+        <p>На встрече литературного клуба в музее-фотосалоне Карла Буллы мы с нахимовцами читали и обсуждали рождественский рассказ Леонида Андреева «Ангелочек».</p>
+        <p>От рассказа перешли к фотографиям. Андреев был знаком с Карлом Буллой и позировал ему. А ещё писатель сам увлекался цветной фотографией.</p>
+        <p class="byline">Галина Николаевна Можерова</p>
+      </div>
+      <div class="story-pics"><a href="assets/img/museum-0.webp" class="zoom" aria-label="Увеличить фото — Встреча литературного клуба в зале музея"><img data-photo="assets/img/museum-0.webp" alt="Встреча литературного клуба в зале музея" loading="lazy"></a><a href="assets/img/museum-1.webp" class="zoom" aria-label="Увеличить фото — Фотографии у новогодней ёлки"><img data-photo="assets/img/museum-1.webp" alt="Фотографии у новогодней ёлки" loading="lazy"></a><a href="assets/img/museum-2.webp" class="zoom" aria-label="Увеличить фото — Чтение рассказа в музее"><img data-photo="assets/img/museum-2.webp" alt="Чтение рассказа в музее" loading="lazy"></a><a href="assets/img/museum-3.webp" class="zoom" aria-label="Увеличить фото — Нахимовцы за столом на встрече клуба"><img data-photo="assets/img/museum-3.webp" alt="Нахимовцы за столом на встрече клуба" loading="lazy"></a></div>
+    </article>
+  </div>
+</section>
+<section hidden data-chapter="reviews" class="sec" id="reviews">
+  <img class="engr" src="assets/img/engr-adm.webp" alt="" loading="lazy">
+  <img class="flower-r" src="assets/img/peony.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 class="h2 rv">Отзывы</h2>
+    <div id="new-reviews"></div>
+    <article class="club">
+      <div><h3>Из литературного клуба НВМУ</h3><p>Анастасия Олеговна</p></div>
+      <div><blockquote>«Особенно ценно, что у наших нахимовцев есть возможность не только читать о культуре и искусстве, но и соприкасаться с ними вживую, открывать для себя новые места, задавать вопросы и расширять свой кругозор».</blockquote>
+      <details><summary>Отзыв целиком</summary><p>Вчера у нашего литературного клуба состоялась особенная поездка — мы побывали в музее-фотосалоне Карла Буллы📸</p><p>Это была не просто встреча, а настоящее маленькое путешествие в мир фотографии, литературы и искусства. Ребята познакомились с удивительной атмосферой музея, узнали много нового и, самое главное, получили яркие впечатления, которыми ещё долго будут делиться. Возвращались мы с улыбками, новыми знаниями и тем самым приятным послевкусием от встречи с чем-то прекрасным.</p><p>Особенно ценно, что у наших нахимовцев есть возможность не только читать о культуре и искусстве, но и соприкасаться с ними вживую, открывать для себя новые места, задавать вопросы и расширять свой кругозор.</p><p>От всей души благодарим руководство училища за поддержку наших инициатив и возможность организовывать такие замечательные поездки. Отдельные слова благодарности — руководству музея Карла Буллы за тёплый приём, гостеприимство и возможность прикоснуться к удивительному миру фотографии.</p><p>Такие дни ещё раз напоминают, что литература, искусство и культура — это не только страницы книг и музейные экспонаты. Прежде всего, это эмоции, открытия и впечатления, которые остаются с нами.</p><p>Спасибо за этот прекрасный день!✨</p></details></div>
+    </article>
+    <h3 class="letters">О Галине Николаевне</h3>
+    <div class="swipe-hint">Листайте вбок</div>
+    <div class="quotes">
+      <div class="q rv"><svg viewBox="0 0 34 26" fill="currentColor" aria-hidden="true"><path d="M0 26V15.6C0 6.9 4.6 1.7 13.2 0l1.3 3.4C9.6 5 7.4 8 7.1 12.2H13V26H0zm20.5 0V15.6C20.5 6.9 25.1 1.7 33.7 0L35 3.4C30.1 5 27.9 8 27.6 12.2h5.9V26H20.5z"/></svg><p>«Счастливые те ребята, где преподаёт Галина Николаевна»</p><small><b>Галина Чуликова</b>ВКонтакте</small></div>
+      <div class="q rv"><svg viewBox="0 0 34 26" fill="currentColor" aria-hidden="true"><path d="M0 26V15.6C0 6.9 4.6 1.7 13.2 0l1.3 3.4C9.6 5 7.4 8 7.1 12.2H13V26H0zm20.5 0V15.6C20.5 6.9 25.1 1.7 33.7 0L35 3.4C30.1 5 27.9 8 27.6 12.2h5.9V26H20.5z"/></svg><p>«Знаю человека, который у вас „Войну и мир“ взахлёб прочитал»</p><small><b>Наталья Волчкова</b>ВКонтакте</small></div>
+      <div class="q rv"><svg viewBox="0 0 34 26" fill="currentColor" aria-hidden="true"><path d="M0 26V15.6C0 6.9 4.6 1.7 13.2 0l1.3 3.4C9.6 5 7.4 8 7.1 12.2H13V26H0zm20.5 0V15.6C20.5 6.9 25.1 1.7 33.7 0L35 3.4C30.1 5 27.9 8 27.6 12.2h5.9V26H20.5z"/></svg><p>«Галина Николаевна, Вы, как всегда, на высоте! Дальнейших творческих успехов!»</p><small><b>Елена Афонина</b>ВКонтакте</small></div>
+    </div>
+    <div class="reply"><a class="btn btn-ink" href="https://vk.ru/im/convo/475024777" target="_blank" rel="noopener noreferrer">Оставить отзыв в ВК</a>
+    <p>Напишите Галине Николаевне, на какой экскурсии вы были и что запомнилось. Укажите, можно ли опубликовать ваш отзыв и как его подписать.</p></div>
+  </div>
+</section>
+<section hidden data-chapter="recommend" class="sec alb" id="recommend">
+  <img class="flower-l" src="assets/img/peony.webp" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 class="h2 rv">Рекомендую посетить, посмотреть, прочитать…</h2>
+    <div class="rec rv">
+      <figure class="rec-video">
+        <video controls playsinline preload="none" poster="assets/img/rec-turgenev.webp" width="720" height="1280"><source src="assets/video/turgenev.mp4" type="video/mp4"></video>
+      </figure>
+      <div class="rec-txt">
+        <h3>«Тургеневский Петербург»</h3>
+        <blockquote>«Встретить Вас на своём пути было величайшим счастьем в&nbsp;моей жизни»</blockquote>
+        <a class="btn btn-ink" href="turgenev.html">Об экскурсии</a>
+      </div>
+    </div>
+  </div>
+</section>
+<dialog id="viewer" aria-label="Фотографии встречи"><button type="button" aria-label="Закрыть" class="dismiss">×</button><img alt=""><div><button type="button" aria-label="Предыдущее фото">←</button><span aria-live="polite"></span><button type="button" aria-label="Следующее фото">→</button></div></dialog>
+</div>
 <section class="sec tours" id="tours">
   <div class="wrap">
     <h2 class="h2 rv">Авторские экскурсии</h2>
@@ -208,5 +362,70 @@
 </div>
 
 
+<script>
+(function(){
+ const box=document.getElementById('chapters');
+ const nav=box.querySelector('.chapters-nav');
+ const tabs=Array.from(nav.children);
+ const panels=tabs.map(a=>document.getElementById(a.dataset.key));
+ const current=()=>tabs.findIndex(a=>'#'+a.dataset.key===location.hash);
+ nav.setAttribute('role','tablist');
+ tabs.forEach((tab,i)=>{
+   tab.setAttribute('role','tab');
+   tab.setAttribute('aria-controls',panels[i].id);
+   panels[i].setAttribute('role','tabpanel');
+   panels[i].setAttribute('aria-labelledby',tab.id);
+   panels[i].tabIndex=0;
+   tab.addEventListener('keydown',e=>{
+     let n;
+     switch(e.key){
+       case 'ArrowRight':n=(i+1)%tabs.length;break;
+       case 'ArrowLeft':n=(i+tabs.length-1)%tabs.length;break;
+       case 'Home':n=0;break;
+       case 'End':n=tabs.length-1;break;
+       case ' ':n=i;break;
+       default:return;
+     }
+     e.preventDefault();
+     tabs[n].focus({preventScroll:true});
+     tabs[n].click();
+   });
+ });
+ function show(n){
+   tabs.forEach((tab,i)=>{
+     tab.setAttribute('aria-selected',String(n===i));
+     tab.tabIndex=n===i?0:-1;
+     const panel=panels[i];
+     panel.hidden=i!==n;
+     if(panel.hidden)panel.querySelectorAll('video').forEach(v=>v.pause());
+     else panel.querySelectorAll('[data-photo]').forEach(img=>{
+       img.src=img.dataset.photo;
+       img.removeAttribute('data-photo');
+     });
+   });
+ }
+ function align(){box.scrollIntoView({block:'start',behavior:'instant'})}
+ document.addEventListener('click',e=>{
+   const a=e.target.closest('a');
+   if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+   const n=tabs.findIndex(t=>t.href===a.href);
+   if(n<0)return;
+   e.preventDefault();
+   const top=box.getBoundingClientRect().top;
+   if(current()!==n)history.pushState(null,'','#'+panels[n].id);
+   show(n);
+   if(!nav.contains(a)||top<0||top>innerHeight*.32)align();
+   tabs[n].focus({preventScroll:true});
+ });
+ function sync(){
+   const n=current();
+   if(n>=0){show(n);align()}
+   else if(!location.hash||location.hash==='#chapters')show(0);
+ }
+ show(Math.max(0,current()));
+ window.addEventListener('hashchange',sync);
+ if(current()>=0)window.addEventListener('load',sync,{once:true});
+})();
+</script>
 <script src="site.js?v=edfdbaf4d8"></script>
 </body></html>
